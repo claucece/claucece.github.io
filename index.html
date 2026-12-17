@@ -1,34 +1,29 @@
 ---
 layout: default
+scene: true
+main_class: home
 ---
 
-<div id="main">
-  <div class="home-container">
-    <div class="intro">
-		  <div class="full-display">
-			Hi! I'm Sofia Celi,<br>
-			a researcher
-			</div>
-			<div class="mobile-display">
-			Hi! <br> I'm Sofia Celi,<br>
-			a researcher
-			</div>
-    </div>
+<h1 class="hero-title">Hi! I’m Sofía Celi,<br />a <em>researcher.</em></h1>
+
+<div class="status-strip">
+  <span class="status-dot"></span>
+  <span>Principal Cryptography Researcher, Brave</span>
+  <span>&</span>
+  <span>Fellow, University of Bristol</span>
 </div>
 
-<div class="explanation">
-<p>I am a Principal Cryptography and Security Researcher at Brave, specializing in privacy-enhancing technologies, lattice-based and multivariate-based cryptography, post-quantum cryptography, threshold cryptography, and real-world applications of zero-knowledge proofs. My work also spans private information retrieval, anonymous credentials and privacy-preserving authentication, secure messaging, and the design of post-quantum and attested TLS protocols. On the security side, I analyse and break deployed systems, and work on formal verification and optimized implementations of cryptographic schemes. More recently, I have been exploring the intersection of privacy and machine learning, in particular for search and recommendation systems. I have contributed significantly to the Off-the-Record (OTR) messaging protocol, co-authored the PQC signature scheme "MAYO" and the threshold schemes "Vinaigrette", "Hermine" and "Mithril" submitted to NIST, and co-authored many schemes that are in production.<br> Beyond my research, I serve on the European Review Board at BlackHat and I'm a Honorary Industrial Fellow in Cryptography for Privacy at the University of Bristol (an honorary position). I am also a member of the Advisory Council at the Open Technology Fund (OTF) and have held various leadership roles within the IETF, IRTF, and W3C. My work extends to expert consultations for the United Nations and other human rights organizations, where I focus on the intersection of human rights and technical standards for emerging technologies, including age verification and online safety.<br> As a co-founder of Criptolatinos and WinC, I am committed to fostering diversity in cryptography. I also contribute to the academic community as a member of the Latincrypt Steering Committee, Publicity Co-Chair of the PETS Symposium, and IACR ePrint Co-Editor. I live with my amazing partner, Jurre van Bergen, and have two doggies (one on the sky).</p>
-</div>
-
-<div class="container">
-  <div class="flex-container">
-    {% for page in site.pages %}
-      {% if page.tags == "menu" %}
-    <div class="flex-item">
-		  <br>
-      <a class="index-link" href="{{ page.url | prepend: site.baseurl }}" ><p class="media-text">{{ page.title }}</p></a>
-	  </div>
-		  {% endif %}
-    {% endfor %}
-	</div>
+<div class="bio">
+  <p>
+    My work centers on security, cryptography and privacy.
+    I work on post-quantum signatures (single or threshold), privacy-enhancing technologies, real-world applications of zero-knowledge proofs and TLS integrations. I like to design and deploy new schemes, break deployed systems, and build formally verified/analysed schemes.
+    More recently, I have been exploring the intersection of privacy and machine learning, in particular for search and recommendation systems.
+					For more details, see <a href="/work/">my work</a> and also <a href="/impact/">my impact</a>.
+  </p>
+  <p>
+    Beyond research at Brave, I am an Honorary Industrial Fellow at the University of Bristol (and finishing my PhD there), serve on the Open Technology Fund Advisory Council and BlackHat Europe Review Board, and advise on privacy and human rights.
+  </p>
+  <p>
+    I co-founded Criptolatinos and WinC, co-edit the IACR ePrint Archive, and live with my partner, Jurre van Bergen, and our two doggies (one in the sky).
+  </p>
 </div>

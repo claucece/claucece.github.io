@@ -1,9 +1,8 @@
+// Compiled with Dart Sass into css/main.css (see Makefile and .github/workflows/jekyll.yml).
+// Fonts are loaded in _includes/head.html.
+
 @use "variables";
 @use "base";
-@use "homepage";
 @use "layout";
-
-@charset "utf-8";
-
-@import url('https://fonts.googleapis.com/css?family=Space+Mono&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans&display=swap');
+@use "homepage";
+@use "work";

@@ -34,3 +34,24 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+exclude:
+  - design/
+  - Makefile
+  - README.md
+  - css/main.scss
+  - css/main.css.map
+
+# Every page and post gets the shared layouts unless it sets its own.
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      published: false   # blog hidden for now: remove this line to publish the posts again

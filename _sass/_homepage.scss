@@ -1,91 +1,153 @@
-/**
- * Homepage
- */
+// _homepage.scss
+// Home page: hero, bio and the animated background scene (js/scene.js).
 
-@use "variables";
+@use "variables" as v;
 
-#main {
-  margin-bottom: 150px;
-  @include variables.media-query(variables.$on-palm) {
-    margin-bottom: 0px;
+/* ---------- Hero ---------- */
+
+.site-main.home {
+  margin: 88px 0 96px;
+
+  // on phones, leave room after the bio so the landscape shows when you reach the end
+  @include v.media-query(v.$on-palm) {
+    margin: 48px 0 42vh;
   }
 }
 
-.home-content {
-    padding-top: 5px;
+// on phones the footer sits over the water: give it the page colour so it reads cleanly
+@include v.media-query(v.$on-palm) {
+  .site-main.home + .site-footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax -100vmax);
+  }
 }
 
-.home-container {
-  display: -webkit-flex;
+.hero-title {
+  font-family: var(--serif-display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+
+  em {
+    font-style: italic;
+  }
+}
+
+.status-strip {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  padding-bottom: 32px;
+  max-width: 580px;
 }
 
-.intro {
-    width: variables.$full-width;
-    padding-bottom: 25px;
-    margin-top: 170px;
+.status-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: inline-block;
+}
 
-    > .inside-image {
-      width: variables.$full-width;
-    }
+.bio {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 18.5px;
+  line-height: 1.65;
+  font-weight: 300;
+  padding: 2rem;
+  // soft wash in the page colour, so the grid fades behind the text
+  background: rgba(255, 253, 231, 0.82);
+  box-shadow: 0 0 36px 28px rgba(255, 253, 231, 0.82);
+  border: 1px solid var(--rule);
 
-  @include variables.media-query(variables.$on-palm) {
-    padding-bottom: 0px;
-    margin-top: 140px;
-
-    > .inside-image {
-      width: variables.$full-width;
-    }
+  @include v.media-query(v.$on-palm) {
+    font-size: 17px;
+    padding: 1.25rem 1rem;
+    box-shadow: 0 0 20px 12px rgba(255, 253, 231, 0.82);
   }
 }
 
-.full-display {
-  display: block;
-  background-color: #ff6700;
-  color: black;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-size: 90px;
-  margin-top: 6rem;
-  padding: 3rem;
-  padding-left: 6rem;
+/* ---------- Background scene ---------- */
 
-  @include variables.media-query(variables.$on-palm) {
-    display: none;
-  }
+#scene-canvas,
+#scene-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.mobile-display {
-  display: none;
-  @include variables.media-query(variables.$on-palm) {
-  display: block;
-  background-color: #ff6700;
-  color: black;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-size: 48px;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  padding: 3rem;
-  padding-left: 1rem;
-  }
-}
+#scene-svg {
+  overflow: visible;
 
-.explanation {
-    font-size: 14px;
-    text-align: left;
-    margin-left: 80px;
-    margin-right: 80px;
-    margin-bottom: 50px;
+  .sc-fill { fill: var(--bg); }
 
-  @include variables.media-query(variables.$on-palm) {
-    font-size: 8px;
-    margin-bottom: 10px;
-    margin-left: 20px;
-    margin-right: 20px;
+  .sc-line {
+    fill: none;
+    stroke: v.$ink-soft;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
   }
+
+  .sc-fill.sc-line { fill: var(--bg); }
+  .sc-line.strong { stroke-width: 1.2; stroke-opacity: 0.8; }
+  .sc-line.soft { stroke-opacity: 0.3; }
+  .sc-line.faint { stroke-opacity: 0.14; }
+  .sc-line.faint-stroke { stroke-opacity: 0.3; }
+  .sc-hatch { fill: url(#hatch); }
+  .sc-hatch-light { fill: url(#hatch-light); }
+
+  .snow {
+    fill: #ffffff;
+    stroke: v.$ink-soft;
+    stroke-opacity: 0.55;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .sun-disc { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.35; stroke-width: 1; }
+  .sun-ring { fill: none; stroke: #E8C547; stroke-opacity: 0.6; stroke-width: 1; }
+  .ink { fill: v.$ink-soft; }
+
+  .plant {
+    fill: none;
+    stroke: v.$ink-soft;
+    stroke-opacity: 0.5;
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .plant.plant-fill { fill: var(--bg); }
+  .flower { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.6; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+  .flower.white { fill: #ffffff; }
+
+  .boat-jib { stroke: v.$ink-soft; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+  .boat-flag { fill: #FFC578; stroke: #000000; stroke-width: 0.2; }
+  .boat-fine { fill: none; stroke: v.$ink-soft; stroke-width: 0.2; stroke-linecap: round; }
+
+  .dog-solid { fill: v.$ink-soft; }
+  .dog-tail { fill: none; stroke: v.$ink-soft; stroke-width: 3; stroke-linecap: round; }
+  .dog-line { fill: none; stroke: v.$ink-soft; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .dog-line.light { stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1.1; }
+  .dog-ear { fill: v.$ink-soft; stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1.1; stroke-linejoin: round; }
+  .dog-eye { fill: #FFD84D; }
 }

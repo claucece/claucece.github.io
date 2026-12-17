@@ -1,0 +1,101 @@
+---
+layout: page
+permalink: /impact/
+title: Impact
+---
+
+<div class="contact-box">
+	<p class="impact-intro">This page lists some of the ways my research has influenced deployed systems, standards, and policy. For the full list of papers and talks, see <a href="{{ '/work/' | relative_url }}">my work</a>.</p>
+
+	<section class="work-section" id="pq-signatures">
+		<header class="work-section-head">
+			<h2 class="work-section-title">post-quantum signatures</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong><a href="https://csrc.nist.gov/projects/pqc-dig-sig" target="_blank">NIST</a></strong> selected our <a href="https://pqmayo.org/" target="_blank">MAYO</a> signature scheme for the third round of its additional post-quantum signatures ("on-ramp") standardization process.</li>
+				<li><strong><a href="https://csrc.nist.gov/projects/threshold-cryptography" target="_blank">NIST</a></strong>'s Multi-Party Threshold Cryptography call received our threshold signature schemes <i>Vinaigrette</i>, <a href="https://eprint.iacr.org/2026/419" target="_blank"><i>Hermine</i></a>, and <i>Mithril</i>; we presented <a href="https://csrc.nist.gov/presentations/2026/mpts2026-4a4" target="_blank">Vinaigrette</a> at the NIST Workshop on Multi-Party Threshold Schemes 2026.</li>
+				<li><strong>NIST</strong>'s 6th PQC Standardization Conference featured our <a href="https://eprint.iacr.org/2026/013" target="_blank">Efficient Threshold ML-DSA</a> and <a href="https://eprint.iacr.org/2025/1166" target="_blank">Threshold Signatures Reloaded: Enhanced Raccoon with Identifiable Aborts</a>.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="work-section" id="pq-tls">
+		<header class="work-section-head">
+			<h2 class="work-section-title">post-quantum TLS</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong><a href="https://blog.cloudflare.com/kemtls-post-quantum-tls-without-signatures/" target="_blank">Cloudflare</a></strong> implemented and measured our <a href="https://eprint.iacr.org/2021/1019" target="_blank">KEMTLS</a> protocol, post-quantum TLS without handshake signatures, in real-world experiments.</li>
+				<li><strong><a href="https://blog.cloudflare.com/post-quantumify-cloudflare/" target="_blank">Cloudflare</a></strong> moved its internal services Logfwrdr, Tunnel, and gokeyless to post-quantum cryptography, as we described with Goutam Tamvada and Thom Wiggers.</li>
+				<li><strong><a href="https://www.ietf.org/blog/pquip/" target="_blank">The IETF</a></strong> launched the Post-Quantum Use In Protocols (PQUIP) working group, which I co-chaired with Paul Hoffman, to guide the migration of Internet protocols to post-quantum cryptography.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="work-section" id="privacy-pass">
+		<header class="work-section-head">
+			<h2 class="work-section-title">Privacy Pass and OPRFs</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong><a href="https://datatracker.ietf.org/doc/draft-private-access-tokens/00/" target="_blank">Apple</a></strong> uses Private Access Tokens, built on the Privacy Pass issuance protocols we standardized in <a href="https://www.rfc-editor.org/rfc/rfc9578.html" target="_blank">RFC 9578</a>, to replace CAPTCHAs on iPhones and Macs, with Cloudflare and Fastly as token issuers.</li>
+				<li><strong><a href="https://www.rfc-editor.org/rfc/rfc9578.txt" target="_blank">The IETF</a></strong> standardized the Privacy Pass protocol (RFC 9578), which I co-authored, for issuing and redeeming anonymous tokens on the web.</li>
+				<li><strong><a href="https://github.com/brave/sta-rs" target="_blank">Brave</a></strong> uses a puncturable version of our <a href="https://eprint.iacr.org/2021/864.pdf" target="_blank">partially oblivious PRF</a> in <a href="https://datatracker.ietf.org/doc/html/draft-dss-star" target="_blank">STAR</a>, its privacy-preserving telemetry system, to give clients forward-secure randomness.</li>
+				<li><strong><a href="https://www.rfc-editor.org/rfc/rfc9497.html" target="_blank">The IRTF</a></strong> standardized our partially oblivious PRF as the POPRF mode of RFC 9497, implemented in libraries such as Meta's <a href="https://github.com/meta/voprf" target="_blank">voprf</a>.</li>
+				<li><strong><a href="https://blog.cloudflare.com/privacy-pass-v3/" target="_blank">Cloudflare</a></strong> rolled out Privacy Pass v3, which we introduced with Pop Chunhapany and Armando Faz-Hernández.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="work-section" id="brave">
+		<header class="work-section-head">
+			<h2 class="work-section-title">privacy in the browser</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong><a href="https://brave.com/blog/google-goto-anti-scraping/" target="_blank">Brave</a></strong> deploys our privacy-preserving solution to Google's GOTO anti-scraping mechanism in the Brave browser, built with the Brave Search team.</li>
+				<li><strong><a href="https://brave.com/blog/brave-accounts/" target="_blank">Brave</a></strong> deploys Brave Accounts, whose cryptographic design I co-authored, in the Brave browser.</li>
+				<li><strong><a href="https://brave.com/privacy-updates/26-request-off-the-record/" target="_blank">Brave</a></strong> introduced our Request-Off-The-Record mode, designed with Mark Pilgrim, Shivan Sahib, and Pete Snyder, to protect people browsing sensitive sites.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="work-section" id="credentials">
+		<header class="work-section-head">
+			<h2 class="work-section-title">credentials and attestations</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong>The IRTF Crypto Forum Research Group</strong> received our proposal to standardize <a href="https://eprint.iacr.org/2026/965" target="_blank">device binding for anonymous credentials on legacy phones</a>.</li>
+				<li><strong>The European Digital Identity (EUDI) framework</strong> received our proposal to standardize <a href="https://eprint.iacr.org/2023/1595.pdf" target="_blank">CDLS</a> commitments.</li>
+				<li><strong><a href="https://www.ndss-symposium.org/" target="_blank">NDSS 2025</a></strong> recognized our <a href="https://eprint.iacr.org/2023/1063.pdf" target="_blank">DiStefano</a> protocol for zero-knowledge attestations over TLS 1.3 with a Distinguished Paper Award.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="work-section" id="attacks">
+		<header class="work-section-head">
+			<h2 class="work-section-title">breaking deployed cryptography</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong><a href="https://arstechnica.com/information-technology/2022/09/matrix-patches-vulnerabilities-that-completely-subvert-e2ee-guarantees/" target="_blank">Matrix</a></strong> patched the <a href="https://nebuchadnezzar-megolm.github.io/" target="_blank">practically-exploitable vulnerabilities</a> we found in its end-to-end encryption; the work won a Distinguished Paper Award at IEEE S&amp;P 2023 and was a Pwnie Award finalist.</li>
+				<li><strong><a href="https://brave.com/blog/zklogin/" target="_blank">zkLogin</a></strong> was the subject of our <a href="https://eprint.iacr.org/2026/227" target="_blank">analysis</a>, which disclosed critical flaws in its zero-knowledge authentication.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="work-section" id="policy">
+		<header class="work-section-head">
+			<h2 class="work-section-title">human rights and policy</h2>
+		</header>
+		<div class="work-section-body">
+			<ul class="impact-list">
+				<li><strong><a href="https://www.ohchr.org/en/events/events/2023/ohchr-consultation-human-rights-and-technical-standard-setting" target="_blank">The UN Human Rights Council</a></strong> consulted me as an expert on the relationship between human rights and technical standard-setting.</li>
+				<li><strong>The New Zealand committee</strong> on the inquiry into the harm young New Zealanders encounter online received our <a href="https://www.ietf.org/slides/slides-agews-paper-private-and-decentralized-age-verification-architecture-00.pdf" target="_blank">private and decentralized age-verification architecture</a> as a statement.</li>
+				<li><strong><a href="https://datatracker.ietf.org/doc/draft-celi-irtf-hrpc-ipvc/" target="_blank">The IRTF</a></strong> Human Rights Protocol Considerations group, which I co-chaired, received our draft on intimate partner violence digital considerations; I also co-authored the IETF draft <a href="https://datatracker.ietf.org/doc/draft-knodel-e2ee-definition/" target="_blank">defining end-to-end encryption</a>.</li>
+			</ul>
+		</div>
+	</section>
+</div>

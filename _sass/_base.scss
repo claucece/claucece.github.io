@@ -1,329 +1,148 @@
-@use "variables";
-@use "sass:list";
-@use "sass:string";
-@use "sass:math";
-/**
- * Reset some basic elements
- */
+// _base.scss
+// Reset, typography and link styles used on every page.
+
+@use "variables" as v;
+
+:root {
+  --bg: #{v.$bg};
+  --ink: #{v.$ink};
+  --ink-soft: #{v.$ink-soft};
+  --muted: #{v.$muted};
+  --rule: #{v.$rule};
+  --sun: #{v.$sun};
+  --sun-deep: #{v.$sun-deep};
+  --serif-display: #{v.$serif-display};
+  --serif-body: #{v.$serif-body};
+  --mono: #{v.$mono};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body, h1, h2, h3, h4, h5, h6,
 p, blockquote, pre, hr,
 dl, dd, ol, ul, figure {
-    margin: 0;
-    padding: 0;
-}
-
-
-/**
- * Basic styling
- */
-body {
-    font-family: variables.$base-font-family;
-    font-size: variables.$base-font-size;
-    line-height: variables.$base-line-height;
-    font-weight: 300;
-    color: variables.$text-color;
-    background-color: variables.$background-color;
-    -webkit-text-size-adjust: variables.$full-width;
-}
-
-
-/**
- * Images
- */
-img {
-    margin-top: -48px;
-    max-width: variables.$full-width;
-    vertical-align: middle;
-}
-
-
-
-/**
- * Lists
- */
-ul, ol {
-    margin-left: variables.$spacing-unit;
-}
-
-li {
-    > ul,
-    > ol {
-         margin-bottom: 0;
-    }
-}
-
-.download {
-    margin-right: variables.$spacing-unit;
-    font-size: 0.8em;
-}
-
-/**
- * Headings
- */
-h1, h2, h3, h4, h5, h6 {
-    font-weight: 300;
-}
-
-
-
-/**
- * Links
- */
-a {
-    color: variables.$black-color;
-    text-decoration: none;
-    background-color: variables.$orange-hover-color;
-    padding: 5px;
-
-    &:hover {
-      color: variables.$white-color;
-    }
-}
-
-
-
-/**
- * Wrapper
- */
-.wrapper {
-    max-width: -webkit-calc(#{variables.$content-width} - (#{variables.$spacing-unit} * 2));
-    max-width:         calc(#{variables.$content-width} - (#{variables.$spacing-unit} * 2));
-    margin-right: auto;
-    margin-left: auto;
-    padding-right: variables.$spacing-unit;
-    padding-left: variables.$spacing-unit;
-
-    @extend %clearfix;
-
-    @include variables.media-query(variables.$on-laptop) {
-        max-width: -webkit-calc(#{variables.$content-width} - (#{variables.$spacing-unit}));
-        max-width:         calc(#{variables.$content-width} - (#{variables.$spacing-unit}));
-        padding-right: calc(variables.$spacing-unit / 2);
-        padding-left: calc(variables.$spacing-unit / 2);
-    }
-
-    > a {
-        background-color: white;
-    }
-}
-
-.division {
-    border-bottom: solid 5px variables.$strong-orange-color;
-    transform: skewY(-7deg);
-    transform-origin: right;
-
-    @include variables.media-query(variables.$on-palm) {
-    transform: skewY(-15deg);
-    }
-}
-
-
-/**
- * Clearfix
- */
-%clearfix {
-
-    &:after {
-        content: "";
-        display: table;
-        clear: both;
-    }
-}
-
-
-
-/**
- * Icons
- */
-
-.home-logo {
-    margin-top: 5px;
-    width: 80%;
-    height: auto;
-
-    @include variables.media-query(variables.$on-palm) {
-        width: 40%;
-    }
-}
-
-.icon-footer {
-    margin-top: 0px;
-  > svg {
-    width: 38px;
-    height: 38px;
-  }
-}
-
-.icon-footer-pixel {
-  > svg {
-    width: 38px;
-    height: 38px;
-  }
-}
-
-.icon-footer,
-.icon-footer-pixel,
-.icon-inside-big {
-  > svg {
-    path, rect {
-      fill: variables.$black-color;
-      webkit-transition: fill 1s ease-out; /* For Safari 3.1 to 6.0 */
-      transition: fill 1s ease-out;
-    }
-
-    .st0 {
-      fill: variables.$black-color;
-      webkit-transition: fill 1s ease-out; /* For Safari 3.1 to 6.0 */
-      transition: fill 1s ease-out;
-    }
-
-    &:hover path {
-      fill: variables.$white-color;
-    }
-
-    &:hover .st0 {
-      fill: variables.$white-color;
-    }
-
-    &:hover rect {
-      fill: variables.$white-color;
-    }
-  }
-}
-
-@mixin pixelize($size, $matrix, $colors, $default-color: null) {
-  $ret: "";
-  $moz: "";
-  @if ($default-color == null) {
-    // count number of each color in matrix and decide main color by highest count
-    $matrix-colors: ();
-    $counts: ();
-    @each $row in $matrix {
-      @each $item in $row {
-        @if $item != 0 {
-          $index: list.index($matrix-colors, $item);
-          @if not $index {
-            $matrix-colors: list.append($matrix-colors, $item);
-            $counts: list.append($counts, 1);
-          } @else {
-            $count: list.nth($counts, $index) + 1;
-            $counts: list.set-nth($counts, $index, $count);
-          }
-        }
-      }
-    }
-    // use index of the highest count to get the corresponding matrix color
-    $default-color: list.nth($colors, list.nth($matrix-colors, list.index($counts, math.max($counts...))));
-  }
-
-  @for $i from 1 through list.length($matrix) {
-    $row: list.nth($matrix, $i);
-
-    @for $j from 1 through list.length($row) {
-      $dot: list.nth($row, $j);
-
-      @if $dot != 0 {
-        @if $ret != "" {
-          $ret: $ret + ",";
-          $moz: $moz + ",";
-        }
-
-        $color: list.nth($colors, $dot);
-        @if $color == $default-color {
-          $ret: $ret + ($j * $size) + " " + ($i * $size);
-          $moz: $moz + ($j * $size) + " " + ($i * $size) + " 0 0.020em";
-        } @else {
-          $ret: $ret + ($j * $size) + " " + ($i * $size) + " " + $color;
-          $moz: $moz + ($j * $size) + " " + ($i * $size) + " 0 0.020em " + $color;
-        }
-      }
-    }
-  }
-
-  width: $size;
-  height: $size;
-  color: $default-color;
-  box-shadow: string.unquote($ret);
-
-  // firefox only style
-  @supports (-moz-appearance: meterbar) {
-    box-shadow: string.unquote($moz);
-  }
-}
-
-$icon-github-colors: (#F97625, #000);
-// prettier-ignore
-$icon-github: (
-  ( 0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0 ),
-  ( 2,2,2,2,1,2,2,2,2,2,2,2,2,1,2,2 ),
-  ( 2,2,2,2,1,1,2,2,2,2,2,2,1,1,2,2 ),
-  ( 2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2 ),
-  ( 2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,2 ),
-  ( 2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,2 ),
-  ( 2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,2 ),
-  ( 2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,2 ),
-  ( 2,2,2,2,1,1,1,1,1,1,1,1,1,1,2,2 ),
-  ( 2,2,2,2,2,1,1,1,1,1,1,1,1,2,2,2 ),
-  ( 2,1,1,2,2,2,2,1,1,1,1,2,2,2,2,2 ),
-  ( 2,2,2,1,2,2,1,1,1,1,1,1,2,2,2,2 ),
-  ( 2,2,2,2,1,1,1,1,1,1,1,1,2,2,2,2 ),
-  ( 2,2,2,2,2,2,1,1,1,1,1,1,2,2,2,2 ),
-  ( 2,2,2,2,2,2,1,1,1,1,1,1,2,2,2,2 ),
-  ( 0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0 )
-);
-
-.nes-icon {
-  $default-size: 1px;
-  $icon-size: $default-size * 16;
-
-  position: relative;
-  display: inline-block;
-  width: $icon-size;
-  height: $icon-size;
-  margin-right: $icon-size;
-  margin-bottom: $icon-size;
-
-  transform: scale(2);
-  transform-origin: top left;
-
-  margin-bottom: $icon-size;
-  transform: scale(1.5);
-
-  &::before {
-    position: absolute;
-    top: $default-size * -1;
-    left: $default-size * -1;
-    display: block;
-    content: "";
-    background: transparent;
-  }
-
-  &.github::before {
-    @include pixelize($default-size, $icon-github, $icon-github-colors);
-  }
-}
-
-.copyright {
-   font-size: 11px;
-   text-align: left;
-   margin-left: 10px;
-
-   > .top-copyright {
-       padding-top: 80px;
-   }
-
-   @include variables.media-query(variables.$on-palm) {
-     font-size: 8px;
-     > .top-copyright {
-       padding-top: 10px;
-     }
-   }
-}
-
-.none {
+  margin: 0;
   padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--serif-body);
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+object,
+video {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+// Headings: display serif, light and tight
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+strong, b {
+  font-weight: 500;
+}
+
+ul, ol {
+  margin-left: 1.4em;
+}
+
+li > ul,
+li > ol {
+  margin-bottom: 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+code, kbd, samp, pre {
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+
+pre {
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+:not(pre) > code {
+  padding: 0 0.25em;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+blockquote {
+  padding-left: 18px;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-style: italic;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+
+  th, td {
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    text-align: left;
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 0.75em;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Links: thin underline; on hover a sun-yellow highlight grows up from the bottom
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  background-image: linear-gradient(var(--sun), var(--sun));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0;
+  transition: background-size 0.25s ease, border-color 0.2s ease, text-decoration-color 0.2s ease;
 
   &:hover {
-    color: variables.$strong-orange-color;
+    background-size: 100% 100%;
+    text-decoration-color: var(--sun-deep);
   }
+}
+
+::selection {
+  background: var(--sun);
 }

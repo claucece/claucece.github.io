@@ -1,6 +1,7 @@
 ---
 layout: page
 permalink: /blog/
+published: false   # hidden for now: set to true (and add it back to _data/navigation.yml) to restore
 title: blog
 tags: menu
 ---
@@ -9,7 +10,6 @@ tags: menu
   <div class="contact-container">
   </div>
   <div class="contact-box">
-    <h1 class="about-subtitle">Want to read me?</h1>
     <h2 class="sub-subtitle">My stock of posts:</h2>
     <ul class="post-list">
       {% for post in site.posts %}

@@ -1,35 +1,29 @@
 // _variables.scss
+// Design tokens shared by every page. Colours are also exposed as CSS custom
+// properties (see _base.scss) so inline SVG and small inline styles can use them.
 
-$base-font-family: 'Space Mono', monospace !default;
-$alternative-font-family: 'Space Mono', monospace !default;
-$page-font-family: 'Work Sans', sans-serif !default;
+// Colours
+$bg: #FFFDE7;          // page background (light yellow)
+$ink: #000000;         // text and lines
+$ink-soft: #1d1d1b;    // drawings and icons
+$muted: #666666;       // secondary text
+$rule: #000000;        // thin borders and dividers
+$sun: #FFE98A;         // highlight / link hover
+$sun-deep: #E8B92F;    // underline on hover
 
-$base-font-size: 16px !default;
-$small-font-size: $base-font-size * 0.8 !default;
-$base-line-height: 1.5 !default;
+// Fonts (loaded in _includes/head.html)
+$serif-display: "EB Garamond", Georgia, serif;
+$serif-body: "Newsreader", Georgia, serif;
+$mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-$spacing-unit: 30px !default;
+// Layout
+$site-width: 1260px;       // header, footer and home page
+$content-width: 100%;      // pages and posts use the full width of the site (set e.g. 760px for a narrower column)
+$gutter: 32px;
 
-$text-color: black !default;
-$header-text-color: #111 !default;
-$background-color: #ffffff !default;
-
-$white-color: #fafafa !default;
-$strong-orange-color: #ff6700 !default;
-$orange-hover-color: #ff6700 !default;
-$red-hover-color: #fafafa !default;
-$black-color: black !default;
-
-$content-width: 1400px !default;
-
-$on-palm: 600px;
-$on-laptop: 800px;
-$on-small: 1000px;
-
-$box-width: 100px !default;
-$box-indent: 30px !default;
-
-$full-width: 100% !default;
+// Breakpoints
+$on-palm: 640px;
+$on-laptop: 900px;
 
 @mixin media-query($device) {
   @media screen and (max-width: $device) {

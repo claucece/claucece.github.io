@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-
+<html lang="en">
   {% include head.html %}
 
   <body>
-    {% include header.html %}
-    <div class="home-content">
-      <div class="wrapper">
+    {% if page.scene %}{% include scene.html %}{% endif %}
+
+    <div class="site">
+      {% include header.html %}
+
+      <main class="site-main{% if page.main_class %} {{ page.main_class }}{% endif %}">
         {{ content }}
-      </div>
+      </main>
+
+      {% include footer.html %}
     </div>
 
-    {% include footer.html %}
+    {% if page.scene %}<script src="{{ '/js/scene.js' | relative_url }}" defer></script>{% endif %}
   </body>
 </html>

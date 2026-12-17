@@ -1,0 +1,359 @@
+@use "variables" as v;
+
+$band: #F8F6E2;        // quiet band behind every other section: the page colour, about 3% darker
+
+$nav-height: 52px;
+
+.work-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  padding: 12px 0;
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  // page-coloured background across the full window width, so content scrolls under it cleanly
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    flex: none;
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--sun-deep);
+    }
+  }
+}
+
+.work-section {
+  display: grid;
+  grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
+  column-gap: 56px;
+  padding: 56px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: $nav-height + 8px;
+
+  // every other section sits on a soft yellow band that runs the full width of the window
+  &:nth-of-type(even) {
+    background: $band;
+    box-shadow: 0 0 0 100vmax $band;
+    clip-path: inset(0 -100vmax);
+  }
+
+  @include v.media-query(v.$on-laptop) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    padding: 40px 0;
+  }
+}
+
+.work-section-head {
+  position: sticky;
+  top: $nav-height + 24px;
+  align-self: start;
+
+  @include v.media-query(v.$on-laptop) {
+    position: static;
+  }
+}
+
+.work-section-title,
+.page-content .work-section-title {
+  font-family: var(--serif-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+  overflow-wrap: break-word;   // long words never spill out of the left column
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.work-section-body {
+  max-width: 860px;
+  font-size: 17.5px;
+
+  > br {
+    display: none;
+  }
+
+  > p:first-child {
+    margin-top: 0;
+  }
+
+  // keep the old inline <br> spacers inside lists from adding gaps
+  .centered-list > br,
+  br + br {
+    display: none;
+  }
+}
+
+.pub-group,
+.page-content .pub-group {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 2em 0 0.4em;
+}
+
+.pubs,
+.page-content .pubs {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0;
+}
+
+.pub,
+.page-content .pub {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 24px;
+  padding: 20px 0;
+  margin: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+
+  > p {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  @include v.media-query(v.$on-palm) {
+    grid-template-columns: minmax(0, 1fr);
+
+    > p {
+      grid-column: 1;
+    }
+  }
+}
+
+.pub-venue {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  align-self: start;
+  justify-self: start;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  @include v.media-query(v.$on-palm) {
+    grid-row: auto;
+    margin: 0 0 8px;
+  }
+}
+
+.pub-title {
+  font-family: var(--serif-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 4px !important;
+}
+
+.pub-authors {
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.pub-detail {
+  font-size: 15px;
+  color: #444;
+  margin-top: 6px !important;
+}
+
+.pub-note {
+  font-size: 15px;
+  font-style: italic;
+  margin-top: 4px !important;
+}
+
+.pub-award {
+  justify-self: start;
+  margin-top: 8px !important;
+  padding: 2px 8px;
+  background: var(--sun);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+
+  &::before {
+    content: "★ ";
+  }
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px !important;
+
+  a {
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--sun-deep);
+    }
+  }
+}
+
+.talks,
+.page-content .talks {
+  list-style: none;
+  margin: 0 0 0.6em;
+  padding: 0;
+}
+
+.talk,
+.page-content .talk {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 9px 0;
+  margin: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.talk-year {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+.talk-title {
+  font-family: var(--serif-display);
+  font-size: 1.08em;
+  font-weight: 500;
+}
+
+.talk-links {
+  white-space: nowrap;
+
+  a {
+    margin-left: 4px;
+    padding: 1px 6px;
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    vertical-align: 1px;
+
+    &:hover {
+      border-color: var(--sun-deep);
+    }
+  }
+}
+
+details.more {
+  margin: 0 0 1.4em;
+
+  > summary {
+    display: inline-block;
+    margin: 6px 0 4px;
+    padding: 3px 12px;
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    list-style: none;
+    background-image: linear-gradient(var(--sun), var(--sun));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0;
+    transition: background-size 0.25s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: " ↓";
+    }
+
+    &:hover {
+      background-size: 100% 100%;
+    }
+  }
+
+  &[open] > summary::after {
+    content: " ↑";
+  }
+}
+
+.impact-intro {
+  max-width: 760px;
+  margin-bottom: 32px !important;
+}
+
+.impact-list,
+.page-content .impact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    position: relative;
+    padding: 12px 0 12px 22px;
+    margin: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+    // small sun-yellow dot instead of a bullet
+    &::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 1.35em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sun);
+      border: 1px solid var(--sun-deep);
+    }
+
+    &:first-child {
+      border-top: 0;
+      padding-top: 0;
+
+      &::before {
+        top: 0.6em;
+      }
+    }
+  }
+
+  strong {
+    font-weight: 500;
+  }
+}

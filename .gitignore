@@ -8,3 +8,8 @@ vendor
 .DS_Store
 */.DS_Store
 Desktop.ini
+
+# Build output (compiled by `make css` and in CI)
+css/main.css
+css/main.css.map
+.bundle

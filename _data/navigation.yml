@@ -1,0 +1,7 @@
+# Main menu, in order. Used by _includes/header.html.
+- title: my work
+  url: /work/
+- title: impact
+  url: /impact/
+- title: contact
+  url: /contact/

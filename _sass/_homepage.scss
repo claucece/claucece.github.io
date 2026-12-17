@@ -38,6 +38,15 @@
   }
 }
 
+// "Sofía Celi" in the heading: a sun-yellow background
+.hero-name {
+  background: var(--sun);
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .status-strip {
   display: flex;
   flex-wrap: wrap;

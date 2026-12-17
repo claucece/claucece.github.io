@@ -1,24 +1,42 @@
 @use "variables" as v;
 
+$venue-bg: #E3EDF2;    // venue tags on publications: pale lake blue
+$venue-ink: #2E5468;   // and its deeper blue for text and border
+$link-bg: #E6EDDC;     // link labels (read, website, extended version...): pale sage
+$link-ink: #4A5E3A;    // and its deeper green for text and border
 $band: #F8F6E2;        // quiet band behind every other section: the page colour, about 3% darker
 
-$nav-height: 52px;
+$nav-height: 84px;          // two rows of section buttons on wide screens
+$nav-height-narrow: 50px;   // one swipeable row on narrower screens
+$nav-wrap-min: 1200px;      // below this width the buttons form a single scrolling row
+
+@mixin nav-narrow {
+  @media screen and (max-width: $nav-wrap-min - 1px) {
+    @content;
+  }
+}
 
 .work-nav {
   position: sticky;
   top: 0;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 12px 0;
   margin-top: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
   background: var(--bg);
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
   // page-coloured background across the full window width, so content scrolls under it cleanly
   box-shadow: 0 0 0 100vmax var(--bg);
   clip-path: inset(0 -100vmax);
+
+  // narrower screens: a single row you swipe sideways
+  @include nav-narrow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 
   &::-webkit-scrollbar {
     display: none;
@@ -48,6 +66,10 @@ $nav-height: 52px;
   border-top: 1px solid var(--rule);
   scroll-margin-top: $nav-height + 8px;
 
+  @include nav-narrow {
+    scroll-margin-top: $nav-height-narrow + 8px;
+  }
+
   // every other section sits on a soft yellow band that runs the full width of the window
   &:nth-of-type(even) {
     background: $band;
@@ -66,6 +88,10 @@ $nav-height: 52px;
   position: sticky;
   top: $nav-height + 24px;
   align-self: start;
+
+  @include nav-narrow {
+    top: $nav-height-narrow + 24px;
+  }
 
   @include v.media-query(v.$on-laptop) {
     position: static;
@@ -153,7 +179,10 @@ $nav-height: 52px;
   justify-self: start;
   margin-top: 5px;
   padding: 2px 8px;
-  border: 1px solid var(--rule);
+  // venue tags in a soft lake blue, to set them apart from the black-and-yellow
+  background: $venue-bg;
+  border: 1px solid $venue-ink;
+  color: $venue-ink;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -356,4 +385,159 @@ details.more {
   strong {
     font-weight: 500;
   }
+}
+
+/* ---------- Link labels: one sage-green style for every small link box ---------- */
+
+.chip,
+.pub-links a,
+.talk-links a {
+  display: inline-block;
+  padding: 1px 7px;
+  background: $link-bg;
+  border: 1px solid $link-ink;
+  color: $link-ink;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-decoration: none;
+  vertical-align: 1px;
+  background-image: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: $link-ink;
+    color: #ffffff;
+    border-color: $link-ink;
+  }
+}
+
+.chip {
+  margin-left: 4px;
+}
+
+/* ---------- Conference & academic roles: a clean, prominent list ---------- */
+
+.role-cards,
+.page-content .role-cards {
+  list-style: none;
+  margin: 0 0 2.2em;
+  padding: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+// one row per role: role on the left, where in the middle, years on the right
+.role-card,
+.page-content .role-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: baseline;
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+
+  @include v.media-query(v.$on-palm) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+}
+
+// first column: the organisation or venue, prominent
+.role-org {
+  font-family: var(--serif-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+
+  a {
+    text-decoration-thickness: 1px;
+  }
+}
+
+// second column: the role, then details
+.role-desc {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #444;
+
+  strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+}
+
+.role-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+
+  span {
+    padding: 1px 6px;
+    background: $venue-bg;
+    border: 1px solid $venue-ink;
+    color: $venue-ink;
+    font-family: var(--mono);
+    font-size: 10.5px;
+  }
+}
+
+// sub-headings inside a section can be link targets too: keep them clear of the sticky nav
+.work-section-body [id] {
+  scroll-margin-top: $nav-height + 16px;
+
+  @include nav-narrow {
+    scroll-margin-top: $nav-height-narrow + 16px;
+  }
+}
+
+// Committees & memberships: a compact two-column list under the leadership roles
+.role-compact,
+.page-content .role-compact {
+  list-style: none;
+  margin: 0 0 2.2em;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  column-gap: 32px;
+
+  > li {
+    margin: 0;
+    padding: 9px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .rc-org {
+    font-family: var(--serif-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-right: 4px;
+  }
+
+  .rc-desc {
+    color: #444;
+  }
+
+  .role-years {
+    display: inline-flex;
+    margin-left: 4px;
+    vertical-align: 1px;
+  }
+}
+
+// Writing: where a post appeared (Cloudflare blog, Brave blog...), as a small blue tag like the venues
+.outlet {
+  display: inline-block;
+  padding: 0 6px;
+  background: $venue-bg;
+  border: 1px solid $venue-ink;
+  color: $venue-ink;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
 }

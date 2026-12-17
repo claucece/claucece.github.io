@@ -12,6 +12,9 @@ function resizeCanvas() {
   canvas.width = w * dpr;
   canvas.height = h * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // match the drawing to the visible window (on iPhones, CSS 100vh is taller than what's visible)
+  canvas.style.height = h + "px";
+  document.getElementById("scene-svg").style.height = h + "px";
 }
 
 window.addEventListener("pointermove", (e) => {
@@ -297,9 +300,13 @@ function buildScene() {
   const plants = groundPlants(x0 + ease * 0.8, x1 - ease * 0.8, bankTop + 0.5, s);
 
   const cloudShape = bumpy([[-44, 0], [-36, -14], [-16, -24], [8, -22], [28, -14], [44, 0]], false);
-  const cloud = (x, y, scale, dur, begin) => `<g>
-      <g transform="scale(${n(scale * 100) / 100})"><path class="sc-fill sc-line" d="${cloudShape}"/><path class="sc-line soft" d="M-24,-6 a10,10 0 0 1 12,-8 M6,-8 a9,9 0 0 1 10,-6"/></g>
-      <animateTransform attributeName="transform" type="translate" values="${n(x - 40)},${n(y)};${n(x + 40)},${n(y)};${n(x - 40)},${n(y)}" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>
+  // The position is a static transform; the animation only adds a gentle drift on top,
+  // so if a browser skips the animation the cloud still sits in the right place.
+  const cloud = (x, y, scale, dur, begin) => `<g transform="translate(${n(x)},${n(y)})">
+      <g>
+        <g transform="scale(${n(scale * 100) / 100})"><path class="sc-fill sc-line" d="${cloudShape}"/><path class="sc-line soft" d="M-24,-6 a10,10 0 0 1 12,-8 M6,-8 a9,9 0 0 1 10,-6"/></g>
+        <animateTransform attributeName="transform" type="translate" values="-40 0;40 0;-40 0" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>
+      </g>
     </g>`;
 
   const dogX = w * 0.695;
@@ -347,7 +354,8 @@ function buildScene() {
       ${dog()}
     </g>
 
-    <g>
+    <g transform="translate(${n(boatX)},${n(boatY)})">
+      <g>
       <g transform="scale(${n(s * 100) / 100})">
         <g>
           ${boat()}
@@ -355,14 +363,20 @@ function buildScene() {
           <animateTransform attributeName="transform" type="translate" values="0 -1.5;0 1.5;0 -1.5" dur="3.1s" additive="sum" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
         </g>
       </g>
-      <animateTransform attributeName="transform" type="translate" values="${n(boatX - 24)},${n(boatY)};${n(boatX + 24)},${n(boatY)};${n(boatX - 24)},${n(boatY)}" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="44s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="-24 0;24 0;-24 0" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="44s" repeatCount="indefinite"/>
+      </g>
     </g>`;
 
   if (prefersReducedMotion) svg.pauseAnimations();
 }
 
 let resizeTimer;
+// Mobile browsers fire "resize" when their toolbar shows or hides while scrolling.
+// Ignore those small height-only changes; rebuild only on real size changes.
 function onResize() {
+  const sameWidth = window.innerWidth === w;
+  const smallHeightChange = Math.abs(window.innerHeight - h) <= 150;
+  if (sameWidth && smallHeightChange) return;
   resizeCanvas();
   if (prefersReducedMotion) render();
   clearTimeout(resizeTimer);

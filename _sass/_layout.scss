@@ -555,3 +555,39 @@ a.none {
     border-color: var(--sun-deep);
   }
 }
+
+/* Contact list with the portrait on its right */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 860px) minmax(220px, 360px);
+  gap: 40px;
+  align-items: start;
+
+  @include v.media-query(v.$on-laptop) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Duotone: a black-and-white photo multiplied onto a soft yellow
+.portrait {
+  background: #FFF5CF;   // soft warm tint (use var(--sun) for a stronger yellow, var(--bg) for almost black and white)
+  // double frame: a thin, light inner line and a stronger outer line, with a gap between
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--ink);
+  margin: 7px;
+
+  img,
+  .page-content & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    filter: grayscale(1) contrast(1.2) brightness(1.1);
+    mix-blend-mode: multiply;
+  }
+
+  @include v.media-query(v.$on-laptop) {
+    max-width: 420px;
+  }
+}

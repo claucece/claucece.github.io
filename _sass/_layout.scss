@@ -566,13 +566,23 @@ a.none {
   }
 }
 
-// Duotone: a black-and-white photo multiplied onto a soft yellow
+// Duotone photo (black-and-white multiplied onto a soft yellow) in a hand-drawn double frame
 .portrait {
+  position: relative;
+  margin: 0;
+  padding: 7px;
+  background: v.$sketch-frame-strong center / 100% 100% no-repeat;
+  transform: rotate(-0.6deg);
+
+  @include v.media-query(v.$on-laptop) {
+    max-width: 420px;
+  }
+}
+
+.portrait-tint {
+  position: relative;
+  display: block;
   background: #FFF5CF;   // soft warm tint (use var(--sun) for a stronger yellow, var(--bg) for almost black and white)
-  // double frame: a thin, light inner line and a stronger outer line, with a gap between
-  border: 1px solid rgba(0, 0, 0, 0.35);
-  box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--ink);
-  margin: 7px;
 
   img,
   .page-content & img {
@@ -584,8 +594,13 @@ a.none {
     mix-blend-mode: multiply;
   }
 
-  @include v.media-query(v.$on-laptop) {
-    max-width: 420px;
+  // the inner, lighter hand-drawn line
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: v.$sketch-frame-light center / 100% 100% no-repeat;
+    pointer-events: none;
   }
 }
 
@@ -607,5 +622,37 @@ a.none {
 
   @include v.media-query(v.$on-palm) {
     width: 120px;
+  }
+}
+
+/* Small page drawings: gentle motion, switched off for visitors who prefer reduced motion */
+
+.motif-rock {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: motif-rock 4.6s ease-in-out infinite;
+}
+
+.motif-wag {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: motif-wag 5s linear infinite;
+}
+
+@keyframes motif-rock {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes motif-wag {
+  0%, 55%, 85%, 100% { transform: rotate(0deg); }
+  65% { transform: rotate(-14deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motif-rock,
+  .motif-wag {
+    animation: none;
   }
 }

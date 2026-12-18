@@ -47,3 +47,11 @@ $sketch-light: sketch-line-svg(0.28, 1);
   background-position: left $side;
   background-size: 100% 6px;
 }
+
+// Hand-drawn frame for larger boxes (bio box, photo): edges hug the box, with only a slight wobble
+@function sketch-frame-svg($opacity, $width) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0.8,1.1 C30,0.6 70,1.3 99.2,0.8 C99.5,30 99,70 99.3,99.1 C70,99.5 30,98.9 0.9,99.3 C0.5,70 1.1,30 0.8,1.1 Z' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity}' stroke-width='#{$width}' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M2,0.5 C35,1.2 70,0.4 97.5,1.4 M99.6,3 C99.1,35 99.7,68 99,97 M97,99.6 C65,99 32,99.8 3,99 M0.4,97 C1,64 0.3,33 1.2,3' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity * 0.45}' stroke-width='#{$width * 0.7}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+$sketch-frame-strong: sketch-frame-svg(0.9, 1.3);
+$sketch-frame-light: sketch-frame-svg(0.4, 1);

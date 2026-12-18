@@ -3,7 +3,7 @@
 // properties (see _base.scss) so inline SVG and small inline styles can use them.
 
 // Colours
-$bg: #FFFDE7;          // page background (light yellow)
+$bg: #FFFADE;          // page background (warm light yellow)
 $ink: #000000;         // text and lines
 $ink-soft: #1d1d1b;    // drawings and icons
 $muted: #666666;       // secondary text
@@ -29,4 +29,21 @@ $on-laptop: 900px;
   @media screen and (max-width: $device) {
     @content;
   }
+}
+
+// Hand-drawn divider lines: a wobbly stroke plus a lighter second pass, stretched to the
+// element's width (the line thickness stays constant). Two strengths: strong and light.
+@function sketch-line-svg($opacity, $width) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 6' preserveAspectRatio='none'%3E%3Cpath d='M1,3 C120,1.6 240,4.4 360,3 S600,1.8 720,3.2 S900,4.2 999,2.7' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity}' stroke-width='#{$width}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3.7 C200,2.5 410,4.1 620,2.6 M650,3.5 C780,2.3 880,3.9 994,3.1' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity * 0.45}' stroke-width='#{$width * 0.7}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+$sketch-strong: sketch-line-svg(0.85, 1.2);
+$sketch-light: sketch-line-svg(0.28, 1);
+
+@mixin sketch-line($side: top, $strength: light) {
+  border-#{$side}: 0;
+  background-image: if($strength == strong, $sketch-strong, $sketch-light);
+  background-repeat: no-repeat;
+  background-position: left $side;
+  background-size: 100% 6px;
 }

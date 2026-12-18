@@ -2,8 +2,9 @@
 layout: default
 ---
 <article class="page">
-  <header class="page-header">
+  <header class="page-header{% if page.motif %} has-motif{% endif %}">
     <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.motif %}{% include motif.html kind=page.motif %}{% endif %}
   </header>
 
   <div class="page-content">

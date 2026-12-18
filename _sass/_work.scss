@@ -1,10 +1,9 @@
+@use "sass:color";
 @use "variables" as v;
 
-$venue-bg: #E3EDF2;    // venue tags on publications: pale lake blue
-$venue-ink: #2E5468;   // and its deeper blue for text and border
-$link-bg: #E6EDDC;     // link labels (read, website, extended version...): pale sage
-$link-ink: #4A5E3A;    // and its deeper green for text and border
-$band: #F8F6E2;        // quiet band behind every other section: the page colour, about 3% darker
+$venue-bg: #F3E6EE;    // venue tags on publications: pale mauve
+$venue-ink: #7A4468;   // and its deeper plum for text and border
+$band: color.mix(v.$bg, #000000, 97%);   // quiet band behind every other section: the page colour with 3% black
 
 $nav-height: 84px;          // two rows of section buttons on wide screens
 $nav-height-narrow: 50px;   // one swipeable row on narrower screens
@@ -25,8 +24,8 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   gap: 8px;
   padding: 12px 0;
   margin-top: 8px;
-  background: var(--bg);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  background-color: var(--bg);
+  @include v.sketch-line(bottom, light);
   // page-coloured background across the full window width, so content scrolls under it cleanly
   box-shadow: 0 0 0 100vmax var(--bg);
   clip-path: inset(0 -100vmax);
@@ -63,7 +62,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
   column-gap: 56px;
   padding: 56px 0;
-  border-top: 1px solid var(--rule);
+  @include v.sketch-line(top, strong);
   scroll-margin-top: $nav-height + 8px;
 
   @include nav-narrow {
@@ -72,7 +71,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 
   // every other section sits on a soft yellow band that runs the full width of the window
   &:nth-of-type(even) {
-    background: $band;
+    background-color: $band;
     box-shadow: 0 0 0 100vmax $band;
     clip-path: inset(0 -100vmax);
   }
@@ -133,13 +132,13 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 
 .pub-group,
 .page-content .pub-group {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--serif-display);
+  font-style: italic;
+  font-size: 1.12rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 2em 0 0.4em;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin: 1.8em 0 0.4em;
 }
 
 .pubs,
@@ -156,7 +155,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   column-gap: 24px;
   padding: 20px 0;
   margin: 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  @include v.sketch-line(top, light);
 
   > p {
     grid-column: 2;
@@ -239,19 +238,6 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px !important;
-
-  a {
-    padding: 2px 8px;
-    border: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-
-    &:hover {
-      border-color: var(--sun-deep);
-    }
-  }
 }
 
 .talks,
@@ -268,7 +254,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   column-gap: 16px;
   padding: 9px 0;
   margin: 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  @include v.sketch-line(top, light);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -291,17 +277,6 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 
   a {
     margin-left: 4px;
-    padding: 1px 6px;
-    border: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    vertical-align: 1px;
-
-    &:hover {
-      border-color: var(--sun-deep);
-    }
   }
 }
 
@@ -357,7 +332,7 @@ details.more {
     position: relative;
     padding: 12px 0 12px 22px;
     margin: 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    @include v.sketch-line(top, light);
 
     // small sun-yellow dot instead of a bullet
     &::before {
@@ -373,7 +348,7 @@ details.more {
     }
 
     &:first-child {
-      border-top: 0;
+      background-image: none;
       padding-top: 0;
 
       &::before {
@@ -387,34 +362,28 @@ details.more {
   }
 }
 
-/* ---------- Link labels: one sage-green style for every small link box ---------- */
+/* ---------- Link labels: plain underlined links with a small arrow ---------- */
 
 .chip,
 .pub-links a,
 .talk-links a {
-  display: inline-block;
-  padding: 1px 7px;
-  background: $link-bg;
-  border: 1px solid $link-ink;
-  color: $link-ink;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  line-height: 1.6;
-  text-decoration: none;
-  vertical-align: 1px;
-  background-image: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.82em;
+  font-style: italic;
+  white-space: nowrap;
 
-  &:hover {
-    background-color: $link-ink;
-    color: #ffffff;
-    border-color: $link-ink;
+  &::after {
+    content: " \2197";      // ↗
+    font-style: normal;
+    font-size: 0.85em;
   }
 }
 
 .chip {
-  margin-left: 4px;
+  margin-left: 2px;
+}
+
+.pub-links {
+  gap: 14px;
 }
 
 /* ---------- Conference & academic roles: a clean, prominent list ---------- */
@@ -424,7 +393,7 @@ details.more {
   list-style: none;
   margin: 0 0 2.2em;
   padding: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  @include v.sketch-line(bottom, light);
 }
 
 // one row per role: role on the left, where in the middle, years on the right
@@ -436,7 +405,7 @@ details.more {
   align-items: baseline;
   margin: 0;
   padding: 14px 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  @include v.sketch-line(top, light);
 
   @include v.media-query(v.$on-palm) {
     grid-template-columns: minmax(0, 1fr);
@@ -506,7 +475,7 @@ details.more {
   > li {
     margin: 0;
     padding: 9px 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    @include v.sketch-line(top, light);
     font-size: 15px;
     line-height: 1.5;
   }
@@ -540,4 +509,67 @@ details.more {
   font-size: 10.5px;
   letter-spacing: 0.03em;
   vertical-align: 1px;
+}
+
+/* ---------- Hand-drawn tags: venues, years and outlets look sketched in pen ---------- */
+
+// A wobbly rectangle plus a lighter second pass that doesn't quite line up, like a quick pen sketch.
+// It stretches to fit each tag; the line width stays constant (non-scaling stroke).
+$sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M3,5 C25,2 60,4 97,3 C98,14 96,27 96,36 C70,38 35,36 4,37 C2,26 4,14 3,5 Z' fill='%23F3E6EE' stroke='%237A4468' stroke-width='1.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3 C35,5 70,2 94,5 M98,7 C97,19 98,29 95,38 M92,38 C60,39 30,35 6,38 M2,34 C4,24 2,13 5,6' fill='none' stroke='%237A4468' stroke-width='0.8' stroke-opacity='0.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+
+@mixin sketched($tilt: -0.8deg) {
+  border: 0;
+  background: $sketch-box center / 100% 100% no-repeat;
+  transform: rotate($tilt);
+}
+
+.pub-venue {
+  @include sketched(-0.9deg);
+  padding: 3px 9px;
+}
+
+.pub:nth-child(even) .pub-venue {
+  transform: rotate(0.7deg);
+}
+
+.role-years span,
+.outlet {
+  @include sketched(-0.6deg);
+  padding: 1px 7px;
+
+  &:nth-child(even) {
+    transform: rotate(0.8deg);
+  }
+}
+
+/* ---------- Hand-drawn menu buttons and handwritten section titles ---------- */
+
+// The same sketched box as the tags, in ink, filled with the page colour (sun yellow on hover)
+@function sketch-box-ink($fill) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M3,5 C25,2 60,4 97,3 C98,14 96,27 96,36 C70,38 35,36 4,37 C2,26 4,14 3,5 Z' fill='#{$fill}' stroke='%231d1d1b' stroke-width='1.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3 C35,5 70,2 94,5 M98,7 C97,19 98,29 95,38 M92,38 C60,39 30,35 6,38 M2,34 C4,24 2,13 5,6' fill='none' stroke='%231d1d1b' stroke-width='0.8' stroke-opacity='0.45' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.work-nav a {
+  border: 0;
+  padding: 4px 11px;
+  background: sketch-box-ink('none') center / 100% 100% no-repeat;
+  transform: rotate(-0.7deg);
+  transition: transform 0.15s ease;
+
+  &:nth-child(even) {
+    transform: rotate(0.6deg);
+  }
+
+  &:hover {
+    background-image: sketch-box-ink('%23FFE98A');
+    transform: rotate(0deg) translateY(-1px);
+  }
+}
+
+.work-section-title,
+.page-content .work-section-title {
+  font-family: "Kalam", var(--serif-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.15;
 }

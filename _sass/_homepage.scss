@@ -77,14 +77,14 @@
   font-weight: 300;
   padding: 2rem;
   // soft wash in the page colour, so the grid fades behind the text
-  background: rgba(255, 253, 231, 0.82);
-  box-shadow: 0 0 36px 28px rgba(255, 253, 231, 0.82);
+  background: rgba(v.$bg, 0.82);
+  box-shadow: 0 0 36px 28px rgba(v.$bg, 0.82);
   border: 1px solid var(--rule);
 
   @include v.media-query(v.$on-palm) {
     font-size: 17px;
     padding: 1.25rem 1rem;
-    box-shadow: 0 0 20px 12px rgba(255, 253, 231, 0.82);
+    box-shadow: 0 0 20px 12px rgba(v.$bg, 0.82);
   }
 }
 

@@ -118,7 +118,7 @@
 /* ---------- Footer ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--rule);
+  @include v.sketch-line(top, strong);
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
@@ -315,7 +315,8 @@
   &::after {
     content: "";
     flex: 1;
-    border-top: 1px solid var(--rule);
+    height: 6px;
+    @include v.sketch-line(top, strong);
   }
 }
 
@@ -346,7 +347,7 @@ a.none {
 
   > li {
     padding: 20px 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    @include v.sketch-line(top, light);
     margin: 0;
   }
 
@@ -495,7 +496,7 @@ a.none {
 .page-content .contact-table {
   max-width: 860px;
   margin: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  @include v.sketch-line(bottom, light);
 }
 
 .contact-row {
@@ -503,15 +504,14 @@ a.none {
   grid-template-columns: 140px minmax(0, 1fr);
   column-gap: 24px;
   padding: 14px 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  @include v.sketch-line(top, light);
 
   dt {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-top: 5px;
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink);
+    padding-top: 2px;
   }
 
   dd {
@@ -543,16 +543,13 @@ a.none {
 
 .contact-chip {
   margin-left: 6px;
-  padding: 1px 7px;
-  border: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  vertical-align: 1px;
+  font-size: 0.92em;
+  font-style: italic;
 
-  &:hover {
-    border-color: var(--sun-deep);
+  &::after {
+    content: " \2197";      // ↗
+    font-style: normal;
+    font-size: 0.85em;
   }
 }
 
@@ -589,5 +586,26 @@ a.none {
 
   @include v.media-query(v.$on-laptop) {
     max-width: 420px;
+  }
+}
+
+/* Page titles with a small line drawing from the home-page scene beside them */
+
+.page-header.has-motif {
+  max-width: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.page-motif {
+  flex: none;
+  width: 200px;
+  height: auto;
+  margin-bottom: -6px;
+
+  @include v.media-query(v.$on-palm) {
+    width: 120px;
   }
 }

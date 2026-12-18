@@ -77,7 +77,8 @@ li > ol {
 
 hr {
   border: 0;
-  border-top: 1px solid var(--rule);
+  height: 6px;
+  @include v.sketch-line(top, strong);
 }
 
 code, kbd, samp, pre {
@@ -112,7 +113,7 @@ table {
 
   th, td {
     padding: 6px 10px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    @include v.sketch-line(bottom, light);
     text-align: left;
   }
 

@@ -39,8 +39,6 @@ exclude:
   - design/
   - Makefile
   - README.md
-  - css/main.scss
-  - css/main.css.map
 
 # Every page and post gets the shared layouts unless it sets its own.
 defaults:

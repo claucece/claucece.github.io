@@ -1,17 +1,14 @@
-// _variables.scss
-// Design tokens shared by every page. Colours are also exposed as CSS custom
-// properties (see _base.scss) so inline SVG and small inline styles can use them.
-
 // Colours
 $bg: #FFFADE;          // page background (warm light yellow)
 $ink: #000000;         // text and lines
 $ink-soft: #1d1d1b;    // drawings and icons
+$mutedsec: #777777;       // secondary text
 $muted: #666666;       // secondary text
 $rule: #000000;        // thin borders and dividers
 $sun: #FFE98A;         // highlight / link hover
 $sun-deep: #E8B92F;    // underline on hover
+$plum: #F3E6EE;
 
-// Fonts (loaded in _includes/head.html)
 $serif-display: "EB Garamond", Georgia, serif;
 $serif-body: "Newsreader", Georgia, serif;
 $mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
@@ -31,24 +28,28 @@ $on-laptop: 900px;
   }
 }
 
-// Hand-drawn divider lines: a wobbly stroke plus a lighter second pass, stretched to the
-// element's width (the line thickness stays constant). Two strengths: strong and light.
-@function sketch-line-svg($opacity, $width) {
-  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 6' preserveAspectRatio='none'%3E%3Cpath d='M1,3 C120,1.6 240,4.4 360,3 S600,1.8 720,3.2 S900,4.2 999,2.7' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity}' stroke-width='#{$width}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3.7 C200,2.5 410,4.1 620,2.6 M650,3.5 C780,2.3 880,3.9 994,3.1' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity * 0.45}' stroke-width='#{$width * 0.7}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+@function sketch-line-svg($opacity, $width, $color: '%231d1d1b') {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 6' preserveAspectRatio='none'%3E%3Cpath d='M1,3 C120,1.6 240,4.4 360,3 S600,1.8 720,3.2 S900,4.2 999,2.7' fill='none' stroke='#{$color}' stroke-opacity='#{$opacity}' stroke-width='#{$width}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3.7 C200,2.5 410,4.1 620,2.6 M650,3.5 C780,2.3 880,3.9 994,3.1' fill='none' stroke='#{$color}' stroke-opacity='#{$opacity * 0.65}' stroke-width='#{$width * 0.7}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
 $sketch-strong: sketch-line-svg(0.85, 1.2);
 $sketch-light: sketch-line-svg(0.28, 1);
 
-@mixin sketch-line($side: top, $strength: light) {
+// $color is optional: a URL-encoded colour such as '%234A5E3A' (= #4A5E3A). Without it, lines are ink.
+@mixin sketch-line($side: top, $strength: light, $color: null) {
   border-#{$side}: 0;
-  background-image: if($strength == strong, $sketch-strong, $sketch-light);
+  @if $color == null {
+    background-image: if($strength == strong, $sketch-strong, $sketch-light);
+  } @else if $strength == strong {
+    background-image: sketch-line-svg(0.85, 1.2, $color);
+  } @else {
+    background-image: sketch-line-svg(0.5, 1, $color);
+  }
   background-repeat: no-repeat;
   background-position: left $side;
   background-size: 100% 6px;
 }
 
-// Hand-drawn frame for larger boxes (bio box, photo): edges hug the box, with only a slight wobble
 @function sketch-frame-svg($opacity, $width) {
   @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0.8,1.1 C30,0.6 70,1.3 99.2,0.8 C99.5,30 99,70 99.3,99.1 C70,99.5 30,98.9 0.9,99.3 C0.5,70 1.1,30 0.8,1.1 Z' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity}' stroke-width='#{$width}' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M2,0.5 C35,1.2 70,0.4 97.5,1.4 M99.6,3 C99.1,35 99.7,68 99,97 M97,99.6 C65,99 32,99.8 3,99 M0.4,97 C1,64 0.3,33 1.2,3' fill='none' stroke='%231d1d1b' stroke-opacity='#{$opacity * 0.45}' stroke-width='#{$width * 0.7}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }

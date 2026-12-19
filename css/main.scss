@@ -1,4 +1,7 @@
-// Compiled with Dart Sass into css/main.css (see Makefile and .github/workflows/jekyll.yml).
+---
+# Empty front matter: Jekyll compiles this file (and the partials in _sass/) into css/main.css,
+# on every build and automatically while `jekyll serve` is running.
+---
 // Fonts are loaded in _includes/head.html.
 
 @use "variables";

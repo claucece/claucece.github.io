@@ -1,21 +1,20 @@
-SASS = sass --load-path=_sass
-SCSS_SRC = css/main.scss
-CSS_DEST = css/main.css
-JEKYLL = bundle exec jekyll build
+JEKYLL = bundle exec jekyll
+
+# Jekyll compiles the Sass (css/main.scss + _sass/) itself, so there is no separate CSS step.
 
 # Default target
-all: css build
+all: build
 
-# Compile SCSS to CSS
-css:
-	$(SASS) $(SCSS_SRC) $(CSS_DEST)
+# Build the site into _site/
+build:
+	$(JEKYLL) build
 
-# Build Jekyll site
-build: css
-	$(JEKYLL)
+# Local preview at http://localhost:4000, rebuilding (including the CSS) whenever a file changes
+serve:
+	$(JEKYLL) serve --livereload
 
 # Clean output
 clean:
-	rm -rf _site $(CSS_DEST)
+	rm -rf _site .jekyll-cache css/main.css css/main.css.map
 
-.PHONY: all css build clean
+.PHONY: all build serve clean

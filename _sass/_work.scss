@@ -1,13 +1,13 @@
 @use "sass:color";
 @use "variables" as v;
 
-$venue-bg: #F3E6EE;    // venue tags on publications: pale mauve
-$venue-ink: #7A4468;   // and its deeper plum for text and border
-$band: color.mix(v.$bg, #000000, 97%);   // quiet band behind every other section: the page colour with 3% black
+$venue-bg: #F3E6EE;    // pale mauve
+$venue-ink: #7A4468;   // plum
+$band: color.mix(v.$bg, #000000, 97%);
 
-$nav-height: 84px;          // two rows of section buttons on wide screens
-$nav-height-narrow: 50px;   // one swipeable row on narrower screens
-$nav-wrap-min: 1200px;      // below this width the buttons form a single scrolling row
+$nav-height: 84px;
+$nav-height-narrow: 50px;
+$nav-wrap-min: 1200px;
 
 @mixin nav-narrow {
   @media screen and (max-width: $nav-wrap-min - 1px) {
@@ -21,16 +21,12 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   z-index: 5;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 0;
-  margin-top: 8px;
+  padding: 20px 0;
   background-color: var(--bg);
-  @include v.sketch-line(bottom, light);
-  // page-coloured background across the full window width, so content scrolls under it cleanly
+  @include v.sketch-line(bottom, strong);
   box-shadow: 0 0 0 100vmax var(--bg);
   clip-path: inset(0 -100vmax);
 
-  // narrower screens: a single row you swipe sideways
   @include nav-narrow {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -44,10 +40,10 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   a {
     flex: none;
     padding: 3px 10px;
-    border: 1px solid var(--rule);
+    border: 3px solid var(--rule);
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    font-size: 12px;
+    letter-spacing: 0.05em;
     line-height: 1.5;
     text-decoration: none;
 
@@ -60,8 +56,8 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 .work-section {
   display: grid;
   grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
-  column-gap: 56px;
-  padding: 56px 0;
+  column-gap: 36px;
+  padding: 36px 0;
   @include v.sketch-line(top, strong);
   scroll-margin-top: $nav-height + 8px;
 
@@ -69,7 +65,6 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
     scroll-margin-top: $nav-height-narrow + 8px;
   }
 
-  // every other section sits on a soft yellow band that runs the full width of the window
   &:nth-of-type(even) {
     background-color: $band;
     box-shadow: 0 0 0 100vmax $band;
@@ -78,8 +73,8 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 
   @include v.media-query(v.$on-laptop) {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 20px;
-    padding: 40px 0;
+    row-gap: 10px;
+    padding: 30px 0;
   }
 }
 
@@ -100,11 +95,11 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 .work-section-title,
 .page-content .work-section-title {
   font-family: var(--serif-display);
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 400;
   line-height: 1.05;
   margin: 0;
-  overflow-wrap: break-word;   // long words never spill out of the left column
+  overflow-wrap: break-word;
 
   &::first-letter {
     text-transform: uppercase;
@@ -113,7 +108,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 
 .work-section-body {
   max-width: 860px;
-  font-size: 17.5px;
+  font-size: 16px;
 
   > br {
     display: none;
@@ -123,7 +118,6 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
     margin-top: 0;
   }
 
-  // keep the old inline <br> spacers inside lists from adding gaps
   .centered-list > br,
   br + br {
     display: none;
@@ -133,12 +127,17 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 .pub-group,
 .page-content .pub-group {
   font-family: var(--serif-display);
-  font-style: italic;
-  font-size: 1.12rem;
+  font-size: 1.3rem;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--ink);
-  margin: 1.8em 0 0.4em;
+  margin: 1rem 0;
+}
+
+// sub-headings ("Peer-reviewed publications", "Leadership"...) in sage green
+.pub-group,
+.page-content .pub-group {
+  color: #4A5E3A;
 }
 
 .pubs,
@@ -151,9 +150,9 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 .pub,
 .page-content .pub {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  column-gap: 24px;
-  padding: 20px 0;
+  grid-template-columns: 160px minmax(0, 1fr);
+  column-gap: 20px;
+  padding: 15px 0;
   margin: 0;
   @include v.sketch-line(top, light);
 
@@ -176,14 +175,13 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   grid-row: 1 / span 6;
   align-self: start;
   justify-self: start;
-  margin-top: 5px;
+  margin-top: 7px;
   padding: 2px 8px;
-  // venue tags in a soft lake blue, to set them apart from the black-and-yellow
   background: $venue-bg;
   border: 1px solid $venue-ink;
   color: $venue-ink;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   line-height: 1.5;
   white-space: nowrap;
@@ -198,13 +196,14 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
   font-family: var(--serif-display);
   font-size: 1.3rem;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.1;
   margin-bottom: 4px !important;
+  letter-spacing: 0.02em;
 }
 
 .pub-authors {
-  font-size: 15.5px;
-  color: var(--muted);
+  font-size: 16px;
+  color: var(--mutedsec);
 }
 
 .pub-detail {
@@ -214,7 +213,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 }
 
 .pub-note {
-  font-size: 15px;
+  font-size: 14.5px;
   font-style: italic;
   margin-top: 4px !important;
 }
@@ -222,7 +221,7 @@ $nav-wrap-min: 1200px;      // below this width the buttons form a single scroll
 .pub-award {
   justify-self: start;
   margin-top: 8px !important;
-  padding: 2px 8px;
+  padding: 1px 8px;
   background: var(--sun);
   font-family: var(--mono);
   font-size: 11px;
@@ -362,8 +361,6 @@ details.more {
   }
 }
 
-/* ---------- Link labels: plain underlined links with a small arrow ---------- */
-
 .chip,
 .pub-links a,
 .talk-links a {
@@ -386,8 +383,6 @@ details.more {
   gap: 14px;
 }
 
-/* ---------- Conference & academic roles: a clean, prominent list ---------- */
-
 .role-cards,
 .page-content .role-cards {
   list-style: none;
@@ -396,7 +391,6 @@ details.more {
   @include v.sketch-line(bottom, light);
 }
 
-// one row per role: role on the left, where in the middle, years on the right
 .role-card,
 .page-content .role-card {
   display: grid;
@@ -413,10 +407,9 @@ details.more {
   }
 }
 
-// first column: the organisation or venue, prominent
 .role-org {
   font-family: var(--serif-display);
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 500;
   line-height: 1.15;
 
@@ -425,7 +418,6 @@ details.more {
   }
 }
 
-// second column: the role, then details
 .role-desc {
   font-size: 15.5px;
   line-height: 1.5;
@@ -453,7 +445,6 @@ details.more {
   }
 }
 
-// sub-headings inside a section can be link targets too: keep them clear of the sticky nav
 .work-section-body [id] {
   scroll-margin-top: $nav-height + 16px;
 
@@ -462,7 +453,6 @@ details.more {
   }
 }
 
-// Committees & memberships: a compact two-column list under the leadership roles
 .role-compact,
 .page-content .role-compact {
   list-style: none;
@@ -498,7 +488,6 @@ details.more {
   }
 }
 
-// Writing: where a post appeared (Cloudflare blog, Brave blog...), as a small blue tag like the venues
 .outlet {
   display: inline-block;
   padding: 0 6px;
@@ -511,10 +500,6 @@ details.more {
   vertical-align: 1px;
 }
 
-/* ---------- Hand-drawn tags: venues, years and outlets look sketched in pen ---------- */
-
-// A wobbly rectangle plus a lighter second pass that doesn't quite line up, like a quick pen sketch.
-// It stretches to fit each tag; the line width stays constant (non-scaling stroke).
 $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M3,5 C25,2 60,4 97,3 C98,14 96,27 96,36 C70,38 35,36 4,37 C2,26 4,14 3,5 Z' fill='%23F3E6EE' stroke='%237A4468' stroke-width='1.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3 C35,5 70,2 94,5 M98,7 C97,19 98,29 95,38 M92,38 C60,39 30,35 6,38 M2,34 C4,24 2,13 5,6' fill='none' stroke='%237A4468' stroke-width='0.8' stroke-opacity='0.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 
 @mixin sketched($tilt: -0.8deg) {
@@ -542,9 +527,7 @@ $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   }
 }
 
-/* ---------- Hand-drawn menu buttons and handwritten section titles ---------- */
 
-// The same sketched box as the tags, in ink, filled with the page colour (sun yellow on hover)
 @function sketch-box-ink($fill) {
   @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M3,5 C25,2 60,4 97,3 C98,14 96,27 96,36 C70,38 35,36 4,37 C2,26 4,14 3,5 Z' fill='#{$fill}' stroke='%231d1d1b' stroke-width='1.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3 C35,5 70,2 94,5 M98,7 C97,19 98,29 95,38 M92,38 C60,39 30,35 6,38 M2,34 C4,24 2,13 5,6' fill='none' stroke='%231d1d1b' stroke-width='0.8' stroke-opacity='0.45' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
@@ -568,8 +551,18 @@ $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 .work-section-title,
 .page-content .work-section-title {
-  font-family: "Kalam", var(--serif-display);
+  font-family: "Nanum Pen Script", var(--serif-display);
   font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.15;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.work-section-body a,
+.work-nav + * a {
+  color: $venue-ink;
+  text-decoration-color: rgba($venue-ink, 0.6);
+
+  &:hover {
+    text-decoration-color: $venue-ink;
+  }
 }

@@ -16,6 +16,11 @@
   --mono: #{v.$mono};
 }
 
+// Pages with "tone: light" in their front matter (Work, Impact) use a paler cream for easier reading
+html.tone-light {
+  --bg: #FFFCEB;
+}
+
 *,
 *::before,
 *::after {

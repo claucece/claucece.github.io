@@ -3,7 +3,7 @@
 
 $venue-bg: #F3E6EE;    // pale mauve
 $venue-ink: #7A4468;   // plum
-$band: color.mix(v.$bg, #000000, 97%);
+$band: color-mix(in srgb, var(--bg) 97%, #000000);   // the page colour (whatever it is) with 3% black
 
 $nav-height: 84px;
 $nav-height-narrow: 50px;

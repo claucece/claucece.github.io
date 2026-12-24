@@ -55,4 +55,5 @@ defaults:
       type: posts
     values:
       layout: post
-      published: false   # blog hidden for now: remove this line to publish the posts again
+      permalink: /blog/:year/:month/:title/
+      tone: light

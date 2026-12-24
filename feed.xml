@@ -1,21 +1,21 @@
 ---
 layout: null
-published: false   # blog hidden for now
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Blogposts of Sofia Celi</title>
-    <description>Your latest posts</description>
-    <link>{{ site.url }}</link>
+    <title>Sofía Celi · Blog</title>
+    <description>{{ site.description | strip | xml_escape }}</description>
+    <link>{{ '/blog/' | absolute_url }}</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
     {% for post in site.posts %}
       {% unless post.draft %}
         <item>
           <title>{{ post.title | xml_escape }}</title>
           <description>{{ post.content | xml_escape }}</description>
-          <pubDate>{{ post.date | date_to_xmlschema }}</pubDate>
-          <link>{{ post.url | prepend: site.url }}</link>
-          <guid isPermaLink="true">{{ post.url | prepend: site.url }}</guid>
+          <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+          <link>{{ post.url | absolute_url }}</link>
+          <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
         </item>
       {% endunless %}
     {% endfor %}

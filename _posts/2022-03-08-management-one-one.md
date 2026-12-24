@@ -2,6 +2,7 @@
 layout: post
 author: Sofía Celi
 title:  "1:1s and management"
+published: false
 ---
 *Why I love good 1:1s*
 

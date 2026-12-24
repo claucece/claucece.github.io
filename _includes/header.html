@@ -10,7 +10,7 @@
   </a>
   <nav class="site-nav" aria-label="Primary">
     {%- for item in site.data.navigation %}
-    <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    <a href="{{ item.url | relative_url }}"{% if page.url == item.url or (item.url == '/blog/' and page.layout == 'post') %} aria-current="page"{% endif %}>{{ item.title }}</a>
     {%- endfor %}
   </nav>
 </header>

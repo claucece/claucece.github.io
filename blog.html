@@ -1,23 +1,51 @@
 ---
 layout: page
 permalink: /blog/
-published: false   # hidden for now: set to true (and add it back to _data/navigation.yml) to restore
-title: blog
+tone: light
+motif: notebook
+hand_titles: true
+title: Blog
 tags: menu
 ---
 
-<div class="container">
-  <div class="contact-container">
-  </div>
-  <div class="contact-box">
-    <h2 class="sub-subtitle">My stock of posts:</h2>
-    <ul class="post-list">
-      {% for post in site.posts %}
-        <li>
-          <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
-          <div class="excerpt">{{ post.excerpt }}</div>
-        </li>
-      {% endfor %}
-    </ul>
-  </div>
+<div class="blog-index">
+
+  {%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+  {%- if posts_by_year.size == 0 -%}
+    <section class="work-section blog-year">
+      <div class="work-section-body">
+        <p class="blog-empty">No posts yet.</p>
+      </div>
+    </section>
+  {%- else -%}
+    {%- for group in posts_by_year -%}
+      <section class="work-section blog-year" id="y{{ group.name }}">
+        <header class="work-section-head">
+          <h2 class="work-section-title">{{ group.name }}</h2>
+        </header>
+        <div class="work-section-body">
+          <ol class="blog-entries">
+            {%- for post in group.items -%}
+              <li class="blog-entry">
+                <time class="blog-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+                <div class="blog-entry-main">
+                  <a class="blog-entry-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  {%- if post.subtitle -%}
+                    <p class="blog-entry-sub">{{ post.subtitle }}</p>
+                  {%- endif -%}
+                  {%- if post.tags and post.tags.size > 0 -%}
+                    <p class="blog-tags" aria-label="Topics">
+                      {%- for tag in post.tags -%}
+                        <span class="blog-tag">{{ tag }}</span>
+                      {%- endfor -%}
+                    </p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      </section>
+    {%- endfor -%}
+  {%- endif -%}
 </div>

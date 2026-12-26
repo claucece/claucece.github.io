@@ -15,6 +15,33 @@ $nav-wrap-min: 1200px;
   }
 }
 
+.work-profiles,
+.page-content .work-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: -22px 0 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+
+  a {
+    color: $venue-ink;
+    text-decoration-color: rgba($venue-ink, 0.6);
+
+    &::after {
+      content: " \2197";
+      font-size: 0.9em;
+    }
+
+    &:hover {
+      color: #FFFFFF;
+    }
+  }
+}
+
 .work-nav {
   position: sticky;
   top: 0;

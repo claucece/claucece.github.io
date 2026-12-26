@@ -1,5 +1,5 @@
 // Colours
-$bg: #FFFADE;          // page background (warm light yellow)
+$bg: #FFF2E0;          // page background (light soft apricot)
 $ink: #000000;         // text and lines
 $ink-soft: #1d1d1b;    // drawings and icons
 $mutedsec: #777777;       // secondary text
@@ -7,7 +7,7 @@ $muted: #666666;       // secondary text
 $rule: #000000;        // thin borders and dividers
 $sun: #FFE98A;         // highlight / link hover
 $sun-deep: #E8B92F;    // underline on hover
-$plum: #F3E6EE;
+$plum: #6B6180;
 
 $serif-display: "EB Garamond", Georgia, serif;
 $serif-body: "Newsreader", Georgia, serif;
@@ -33,7 +33,7 @@ $on-laptop: 900px;
 }
 
 $sketch-strong: sketch-line-svg(0.85, 1.2);
-$sketch-light: sketch-line-svg(0.28, 1);
+$sketch-light: sketch-line-svg(0.45, 1, '%236B6180');
 
 // $color is optional: a URL-encoded colour such as '%234A5E3A' (= #4A5E3A). Without it, lines are ink.
 @mixin sketch-line($side: top, $strength: light, $color: null) {

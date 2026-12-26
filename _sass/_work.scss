@@ -544,7 +544,9 @@ $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   }
 
   &:hover {
+    color: var(--ink);
     background-image: sketch-box-ink('%23FFE98A');
+    box-shadow: none;
     transform: rotate(0deg) translateY(-1px);
   }
 }
@@ -563,7 +565,7 @@ $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   text-decoration-color: rgba($venue-ink, 0.6);
 
   &:hover {
-    text-decoration-color: $venue-ink;
+    color: #FFFFFF;
   }
 }
 

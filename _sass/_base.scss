@@ -1,6 +1,4 @@
 // _base.scss
-// Reset, typography and link styles used on every page.
-
 @use "variables" as v;
 
 :root {
@@ -10,15 +8,15 @@
   --muted: #{v.$muted};
   --rule: #{v.$rule};
   --sun: #{v.$sun};
+  --plum: #{v.$plum};
   --sun-deep: #{v.$sun-deep};
   --serif-display: #{v.$serif-display};
   --serif-body: #{v.$serif-body};
   --mono: #{v.$mono};
 }
 
-// Pages with "tone: light" in their front matter (Work, Impact) use a paler cream for easier reading
 html.tone-light {
-  --bg: #FFFCEB;
+  --bg: #FFF6EB;
 }
 
 *,
@@ -101,7 +99,7 @@ pre {
 
 :not(pre) > code {
   padding: 0 0.25em;
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(v.$plum, 0.3);
 }
 
 blockquote {
@@ -137,15 +135,18 @@ a {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
-  background-image: linear-gradient(var(--sun), var(--sun));
+  background-image: linear-gradient(var(--plum), var(--plum));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 0;
-  transition: background-size 0.25s ease, border-color 0.2s ease, text-decoration-color 0.2s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 
   &:hover {
+    color: #FFFFFF;
     background-size: 100% 100%;
-    text-decoration-color: var(--sun-deep);
+    box-shadow: 0 0 0 0.1em var(--plum), 0.16em 0 0 0.1em var(--plum), -0.16em 0 0 0.1em var(--plum);
+    text-decoration: none;
   }
 }
 

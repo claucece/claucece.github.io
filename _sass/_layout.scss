@@ -1,10 +1,4 @@
-// _layout.scss
-// Site frame (header, footer), page and post layouts, and the content classes
-// the pages use (dividers, lists, highlights, the work-page section buttons...).
-
 @use "variables" as v;
-
-/* ---------- Site frame ---------- */
 
 .site {
   position: relative;
@@ -35,8 +29,6 @@
   }
 }
 
-/* ---------- Header ---------- */
-
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -44,11 +36,17 @@
   flex-wrap: wrap;
   gap: 16px 24px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.04em;
 
   a {
     text-decoration: none;
+    background-image: none;
+
+    &:hover {
+      color: var(--ink);
+      box-shadow: none;
+    }
   }
 }
 
@@ -89,7 +87,6 @@
     position: relative;
     padding-bottom: 2px;
 
-    // underline that draws in from the left on hover, and stays on the current page
     &::after {
       content: "";
       position: absolute;
@@ -100,7 +97,7 @@
       background: var(--ink);
       transform: scaleX(0);
       transform-origin: right;
-      transition: transform 0.25s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     &:hover::after,
@@ -114,8 +111,6 @@
     }
   }
 }
-
-/* ---------- Footer ---------- */
 
 .site-footer {
   @include v.sketch-line(top, strong);
@@ -135,7 +130,7 @@
     padding-bottom: 1px;
 
     &:hover {
-      border-bottom-color: var(--sun-deep);
+      border-bottom-color: var(--plum);
     }
   }
 }
@@ -150,8 +145,6 @@
 .contact-label {
   color: var(--muted);
 }
-
-/* ---------- Pages and posts ---------- */
 
 .page-header {
   max-width: v.$content-width;
@@ -222,9 +215,6 @@
   }
 }
 
-/* ---------- Content classes used across the pages ---------- */
-
-// Old decorative orange bars: no longer part of the design
 .contact-container,
 .photo-container {
   display: none;
@@ -248,13 +238,11 @@
   }
 }
 
-// Line breaks used as spacers between blocks: the layout already spaces these
 .contact-box > br,
 .page-content > br {
   display: none;
 }
 
-// Intro line under the page title ("Want to know my work?")
 .about-subtitle,
 .page-content .about-subtitle {
   font-family: var(--serif-display);
@@ -274,12 +262,10 @@
   margin: 0 0 1em;
 }
 
-// Inline emphasis: slightly heavier, no colour
 .important {
   font-weight: 500;
 }
 
-// On the contact page the emphasised bits are emails and handles: set them in mono
 .contact-box .centered-list .important {
   font-family: var(--mono);
   font-size: 0.82em;
@@ -304,7 +290,6 @@
   margin: 0 0 32px;
 }
 
-// Section headings with a thin rule running to the right
 .divider,
 .page-content .divider {
   display: flex;
@@ -320,12 +305,16 @@
   }
 }
 
-// Anchor wrappers around section headings
 a.none {
   display: block;
   text-decoration: none;
   background: none;
   scroll-margin-top: 24px;
+
+  &:hover {
+    color: inherit;
+    box-shadow: none;
+  }
 }
 
 .centered-list {
@@ -340,7 +329,6 @@ a.none {
   }
 }
 
-// Blog index
 .post-list {
   list-style: none;
   margin: 0;
@@ -371,7 +359,6 @@ a.none {
   }
 }
 
-// Work page: the row of section links, as small bordered labels
 .flex-container-work {
   display: flex;
   flex-wrap: wrap;
@@ -418,7 +405,6 @@ a.none {
   display: flex;
 }
 
-// Contact page
 .contact-code {
   font-family: var(--mono);
   font-size: 14px;
@@ -462,7 +448,6 @@ a.none {
   }
 }
 
-// CV page
 .cv {
   max-width: 640px;
   margin-top: 32px;
@@ -473,7 +458,6 @@ a.none {
   }
 }
 
-// 404 page
 .not-found {
   text-align: left;
 
@@ -484,8 +468,6 @@ a.none {
     margin-bottom: 0.2em;
   }
 }
-
-/* ---------- Contact page ---------- */
 
 .contact-intro {
   max-width: 760px;
@@ -553,8 +535,6 @@ a.none {
   }
 }
 
-/* Contact list with the portrait on its right */
-
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 860px) minmax(220px, 360px);
@@ -566,7 +546,6 @@ a.none {
   }
 }
 
-// Duotone photo (black-and-white multiplied onto a soft yellow) in a hand-drawn double frame
 .portrait {
   position: relative;
   margin: 0;
@@ -582,7 +561,7 @@ a.none {
 .portrait-tint {
   position: relative;
   display: block;
-  background: #FFF5CF;   // soft warm tint (use var(--sun) for a stronger yellow, var(--bg) for almost black and white)
+  background: #FFE8CA;
 
   img,
   .page-content & img {
@@ -594,7 +573,6 @@ a.none {
     mix-blend-mode: multiply;
   }
 
-  // the inner, lighter hand-drawn line
   &::after {
     content: "";
     position: absolute;
@@ -603,8 +581,6 @@ a.none {
     pointer-events: none;
   }
 }
-
-/* Page titles with a small line drawing from the home-page scene beside them */
 
 .page-header.has-motif {
   max-width: none;
@@ -624,8 +600,6 @@ a.none {
     width: 120px;
   }
 }
-
-/* Small page drawings: gentle motion, switched off for visitors who prefer reduced motion */
 
 .motif-rock {
   transform-box: fill-box;

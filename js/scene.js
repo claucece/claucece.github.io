@@ -35,8 +35,8 @@ function drawLattice(horizonY) {
   const spacing = 40;
   const cols = Math.ceil(w / spacing) + 2;
   const rows = Math.ceil(horizonY / spacing) + 2;
-  ctx.strokeStyle = "rgba(0, 0, 0, 0.155)";
-  ctx.fillStyle = "rgba(0, 0, 0, 0.16)";
+  ctx.strokeStyle = "rgba(107, 97, 128, 0.32)";
+  ctx.fillStyle = "rgba(107, 97, 128, 0.34)";
   ctx.lineWidth = 0.5;
 
   const pts = [];
@@ -103,7 +103,7 @@ const pineArt = `<g transform="translate(-42,-112)">
         <path class="sc-fill sc-line" d="M42,12c-1.5,3.7-3.3,6.4-4.5,11s-3,7.3-4.5,11q2-.5,4-1c-2,3.9-3,7.5-6.1,11.6-3,4-3.3,6.3-4.9,9.4q3.5-.5,7-1c-2.4,3.9-3.6,8.2-7.1,11.7s-4.6,7.5-6.9,11.3q5-.5,10-1c-2.9,4.1-3.5,7.9-8.6,12.3s-4.9,7.1-7.4,10.7h26v14h6v-14h26c-2.4-3.4-6.1-4.6-7.1-10.2s-5.9-8.5-8.9-12.8q5,.5,10,1c-2.7-4.4-4-1.1-8-13.1-3.9-12-4-6.6-6-9.9q3.5.5,7,1c-2.3-4.4-5.7-8.1-7-13.3s-2.7-5.1-4-7.7q2,.5,4,1c-1.6-4-4.1-6.1-4.9-12S43.4,15.3,42,12Z"/>
         <path class="sc-hatch" d="M42,12l9,22-4-1,11,21-7-1,14,23-10-1,16,23h-29V12Z"/>
         <rect class="ink" x="38.7" y="97.9" width="6.2" height="13.9"/>
-        <path class="sc-line" style="stroke-opacity:0.3;stroke-width:0.2" d="M56.8,64.1 L40.7,83 M58.1,79 L42,97.8 M53.3,45.6 L37.2,64.5"/>
+        <path class="sc-line plum" style="stroke-opacity:0.45;stroke-width:0.2" d="M56.8,64.1 L40.7,83 M58.1,79 L42,97.8 M53.3,45.6 L37.2,64.5"/>
       </g>`;
 
 function pine(x, y, scale, i) {
@@ -119,7 +119,7 @@ const leafyTrunk = `<path class="sc-line" transform="translate(-52,-112)" d="M49
 const leafyCanopy = `<g transform="translate(-52,-112)">
         <path class="sc-fill sc-line" d="M29.8,69.3c-6.9-1.2-10.4-6.1-7-13,.6-1.3.4-5.7,1.4-6.7-2.5-9.4,1-18.6,10.5-21.1,1.7-.4,3.3.5,5.1.6,2.7-7.1,13.7-10.3,20.7-6,1.3.8,6.1,6.2,7.1,7.3,11.3-.8,13.7,1.4,14.7,10.5.1,1.7-.5,5.8-.8,7.4,1.6,3,7.4,12.5,2,18.8-1,1.1-2.2,3.3-3.5,4.1-1.2,7.5-4.6,10.3-11.9,10.2s-4.9-1.6-6.1-2.2c-4.1,5.5-13.8,7.5-19.3,3.5-1.1-.8-.1-2.9-.9-4-5,2.3-11.7.6-15-3.8S29.9,70.4,29.8,69.3Z"/>
         <path class="sc-line soft" d="M58,68c6.2,2.2,13.1-1,15.4-7.2.3-.9.5-1.9.6-2.8M34,50c0-5.5,4.5-10,10-10M48,60c4.1.6,8-2,9-6"/>
-        <path class="sc-line" style="stroke:#afafaf;stroke-width:0.8" d="M71.7,56.9c-1.5,2.4.6,5.4-4.5,7.1M37.7,47.4c1.9-1.9.5-5.3,5.8-5.8M77.9,71.2c-2.9,2.5-1.7,7.7-8.7,7.6"/>
+        <path class="sc-line plum" style="stroke-opacity:0.45;stroke-width:0.8" d="M71.7,56.9c-1.5,2.4.6,5.4-4.5,7.1M37.7,47.4c1.9-1.9.5-5.3,5.8-5.8M77.9,71.2c-2.9,2.5-1.7,7.7-8.7,7.6"/>
       </g>`;
 
 function leafy(x, y, scale, i) {
@@ -152,21 +152,21 @@ function boat() {
   return `
     <path class="sc-fill sc-line" d="M2,-50 C14,-36 20,-21 22,-9 L2,-9 Z"/>
     <path class="sc-line soft" d="M2,-38 L16,-30 M2,-25 L20,-19"/>
-    <path class="boat-fine" stroke-opacity="0.3" d="M9.8,-21 L19.9,-17.2 M10.5,-19.7 L20.6,-15.9 M11.8,-13.4 L21.9,-9.6 M12,-13.9 L22.1,-10.2"/>
+    <path class="boat-fine" stroke-opacity="0.45" d="M9.8,-21 L19.9,-17.2 M10.5,-19.7 L20.6,-15.9 M11.8,-13.4 L21.9,-9.6 M12,-13.9 L22.1,-10.2"/>
     <path class="sc-fill boat-jib" d="M-2.7,-45.3 q-9.7,19.9 -16.6,36.6 l17.9,-0.6 L-2.7,-45.3 Z"/>
     <path class="sc-line" d="M0,-4 L0,-53"/>
     <path class="boat-flag" d="M0,-53 l9,2.5 -9,2.5 V-53 Z"/>
     <path class="sc-fill sc-line" d="${hull}"/>
     <path class="sc-hatch" d="${hull}"/>
-    <path class="boat-fine" stroke-opacity="0.1" d="M9.1,6.6 L13.6,1 M16.9,5.9 L21.4,0.3 M19.9,4.6 L24.4,-1 M20.6,4.9 L26.9,-2.8 M21.8,4.7 L27.8,-2.9"/>
-    <path class="sc-line" stroke-opacity="0.1" d="M-30,12 L30,12 M-18,16 L18,16"/>`;
+    <path class="boat-fine" stroke-opacity="0.22" d="M9.1,6.6 L13.6,1 M16.9,5.9 L21.4,0.3 M19.9,4.6 L24.4,-1 M20.6,4.9 L26.9,-2.8 M21.8,4.7 L27.8,-2.9"/>
+    <path class="sc-line plum" stroke-opacity="0.22" d="M-30,12 L30,12 M-18,16 L18,16"/>`;
 }
 
 function waveRow(y, amp, period, opacity, dur, dir) {
   let d = `M${-period * 2},${n(y)} Q${-period * 2 + period / 4},${n(y - amp)} ${-period * 2 + period / 2},${n(y)}`;
   for (let x = -period * 2 + period; x <= w + period * 2; x += period / 2) d += ` T${x},${n(y)}`;
   const to = dir > 0 ? period : -period;
-  return `<path class="sc-line" stroke-opacity="${opacity}" d="${d}">
+  return `<path class="sc-line plum" stroke-opacity="${opacity}" d="${d}">
       <animateTransform attributeName="transform" type="translate" values="0 0;${to} 0" dur="${dur}s" repeatCount="indefinite"/>
     </path>`;
 }
@@ -177,7 +177,7 @@ const mountainArt = `<g transform="translate(-642,-318)">
       <path class="sc-fill sc-line strong" d="M228,318c72.5-12.2,190.8-92.7,208.7-119.7s50.5-48.3,50.5-48.3c0,0,28.5-22.5,51.2-52.5s38-41.2,60.4-67.1c9.6-6.2,28.8-18.4,28.8-18.4l32.4,3.7,28.8,14.7c79.2,88.7,192.6,263.1,295.2,287.6H228Z"/>
       <path class="sc-hatch" d="M688.8,30.4c79.2,88.7,192.6,263.1,295.2,287.6h-277.2C663.6,226.2,685.2,134.4,688.8,30.4Z"/>
       <path class="sc-line soft" d="M642,15.1c-14.4,88.7,36,165.2,21.6,302.9"/>
-      <path class="sc-line" style="stroke-opacity:0.3;stroke-width:0.2" d="M486.3,154.3 L444.7,194 M513,130.1 L454.1,190 M483.5,164.5 L424.6,224.3"/>
+      <path class="sc-line plum" style="stroke-opacity:0.45;stroke-width:0.2" d="M486.3,154.3 L444.7,194 M513,130.1 L454.1,190 M483.5,164.5 L424.6,224.3"/>
       <path class="snow" d="M598.8,30.4l28.8-18.4s9.2-4,32.4,3.7,28.8,14.7,28.8,14.7c0,0,50.4,53.7,50.4,64.2s-21.6-6.1-21.6-6.1c-7.2,24.5-17.8,18.6-21.6,3.1s-21.6-3.1-21.6-3.1c-5.8,59.8-19.2,32.6-28.8,0,0,0-15.7,8.6-25.2-3.1s-12.9,3.9-25.2-3-28.2,8.5-39.6,6.1S598.8,30.4,598.8,30.4Z"/>
     </g>`;
 
@@ -315,17 +315,17 @@ function buildScene() {
 
   let waves = "";
   for (let i = 0; i < 4; i++) {
-    waves += waveRow(H + 18 + i * 20, 2 - i * 0.3, 170 + i * 30, n((0.18 - i * 0.04) * 100) / 100, 9 + i * 2, i % 2 ? -1 : 1);
+    waves += waveRow(H + 18 + i * 20, 2 - i * 0.3, 170 + i * 30, n((0.3 - i * 0.06) * 100) / 100, 9 + i * 2, i % 2 ? -1 : 1);
   }
 
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.innerHTML = `
     <defs>
       <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(40)">
-        <line x1="0" y1="0" x2="0" y2="5" stroke="#1d1d1b" stroke-opacity="0.22" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#6B6180" stroke-opacity="0.36" stroke-width="1"/>
       </pattern>
       <pattern id="hatch-light" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-35)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#1d1d1b" stroke-opacity="0.1" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#6B6180" stroke-opacity="0.2" stroke-width="1"/>
       </pattern>
     </defs>
 
@@ -342,7 +342,7 @@ function buildScene() {
     </g>
 
     <rect x="0" y="${n(H)}" width="${w}" height="${n(h - H)}" class="sc-fill"/>
-    <path class="sc-line" stroke-opacity="0.3" d="M0,${n(H)} L${w},${n(H)}"/>
+    <path class="sc-line plum" stroke-opacity="0.45" d="M0,${n(H)} L${w},${n(H)}"/>
     <path class="sc-line faint" stroke-dasharray="14 7" d="${reflection}"/>
     ${waves}
 

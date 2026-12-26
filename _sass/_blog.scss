@@ -11,7 +11,7 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
   max-width: 680px;
   margin: 0 0 36px;
   padding: 2px 0 2px 20px;
-  border-left: 1px solid rgba(29, 29, 27, 0.35);
+  border-left: 1px solid rgba(v.$plum, 0.5);
   font-family: var(--serif-display);
   font-style: italic;
   font-size: 1.2rem;
@@ -97,7 +97,7 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
   text-decoration: none;
 
   &:hover {
-    color: var(--ink);
+    color: #FFFFFF;
   }
 }
 
@@ -144,7 +144,7 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
     text-decoration: none;
 
     &:hover {
-      color: var(--ink);
+      color: #FFFFFF;
     }
   }
 }
@@ -254,7 +254,7 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
     text-decoration-color: rgba($plum-ink, 0.55);
 
     &:hover {
-      text-decoration-color: $plum-ink;
+      color: #FFFFFF;
     }
   }
 
@@ -288,14 +288,14 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
   pre {
     margin: 1.4em 0;
     padding: 16px 18px;
-    border: 1px solid rgba(29, 29, 27, 0.25);
+    border: 1px solid rgba(v.$plum, 0.38);
     background: rgba(255, 255, 255, 0.55);
   }
 
   :not(pre) > code {
     padding: 0.05em 0.3em;
     background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(29, 29, 27, 0.16);
+    border: 1px solid rgba(v.$plum, 0.28);
   }
 
   figure {
@@ -339,6 +339,11 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
   text-decoration: none;
   color: var(--ink);
   background-image: none;
+
+  &:hover {
+    color: var(--ink);
+    box-shadow: none;
+  }
 
   &:hover .post-nav-title {
     background-size: 100% 100%;
@@ -392,7 +397,7 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
     text-decoration: none;
 
     &:hover {
-      color: var(--ink);
+      color: #FFFFFF;
     }
   }
 }

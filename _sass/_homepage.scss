@@ -3,18 +3,14 @@
 
 @use "variables" as v;
 
-/* ---------- Hero ---------- */
-
 .site-main.home {
   margin: 88px 0 96px;
 
-  // on phones, leave room after the bio so the landscape shows when you reach the end
   @include v.media-query(v.$on-palm) {
     margin: 48px 0 42vh;
   }
 }
 
-// on phones the footer sits over the water: give it the page colour so it reads cleanly
 @include v.media-query(v.$on-palm) {
   .site-main.home + .site-footer {
     position: relative;
@@ -38,7 +34,6 @@
   }
 }
 
-// "Sofía Celi" in the heading: a sun-yellow background
 .hero-name {
   background: var(--sun);
   padding: 0 0.12em;
@@ -76,10 +71,8 @@
   line-height: 1.65;
   font-weight: 300;
   padding: 2rem;
-  // soft wash in the page colour, so the grid fades behind the text
   background: rgba(v.$bg, 0.82);
   box-shadow: 0 0 36px 28px rgba(v.$bg, 0.82);
-  // hand-drawn frame on top of the soft wash
   background-image: v.$sketch-frame-strong;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -90,8 +83,6 @@
     box-shadow: 0 0 20px 12px rgba(v.$bg, 0.82);
   }
 }
-
-/* ---------- Background scene ---------- */
 
 #scene-canvas,
 #scene-svg {
@@ -119,9 +110,10 @@
 
   .sc-fill.sc-line { fill: var(--bg); }
   .sc-line.strong { stroke-width: 1.2; stroke-opacity: 0.8; }
-  .sc-line.soft { stroke-opacity: 0.3; }
-  .sc-line.faint { stroke-opacity: 0.14; }
-  .sc-line.faint-stroke { stroke-opacity: 0.3; }
+  .sc-line.soft { stroke: v.$plum; stroke-opacity: 0.45; }
+  .sc-line.faint { stroke: v.$plum; stroke-opacity: 0.28; }
+  .sc-line.faint-stroke { stroke: v.$plum; stroke-opacity: 0.45; }
+  .sc-line.plum { stroke: v.$plum; }
   .sc-hatch { fill: url(#hatch); }
   .sc-hatch-light { fill: url(#hatch-light); }
 
@@ -140,8 +132,8 @@
 
   .plant {
     fill: none;
-    stroke: v.$ink-soft;
-    stroke-opacity: 0.5;
+    stroke: v.$plum;
+    stroke-opacity: 0.7;
     stroke-width: 0.9;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -154,7 +146,7 @@
 
   .boat-jib { stroke: v.$ink-soft; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
   .boat-flag { fill: #FFC578; stroke: #000000; stroke-width: 0.2; }
-  .boat-fine { fill: none; stroke: v.$ink-soft; stroke-width: 0.2; stroke-linecap: round; }
+  .boat-fine { fill: none; stroke: v.$plum; stroke-width: 0.2; stroke-linecap: round; }
 
   .dog-solid { fill: v.$ink-soft; }
   .dog-tail { fill: none; stroke: v.$ink-soft; stroke-width: 3; stroke-linecap: round; }

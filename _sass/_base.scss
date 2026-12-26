@@ -129,29 +129,26 @@ table {
   }
 }
 
-// Links: thin underline; on hover a sun-yellow highlight grows up from the bottom
 a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
-  background-image: linear-gradient(var(--plum), var(--plum));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 0;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 
   &:hover {
     color: #FFFFFF;
-    background-size: 100% 100%;
+    background-color: var(--plum);
     box-shadow: 0 0 0 0.1em var(--plum), 0.16em 0 0 0.1em var(--plum), -0.16em 0 0 0.1em var(--plum);
     text-decoration: none;
   }
 }
 
-::selection {
+::selection,
+a::selection {
   background: var(--sun);
+  color: var(--ink);
 }
 
 // Clear keyboard focus, visible on the yellow background

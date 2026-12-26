@@ -41,10 +41,11 @@
 
   a {
     text-decoration: none;
-    background-image: none;
+    background: none;
 
     &:hover {
       color: var(--ink);
+      background: none;
       box-shadow: none;
     }
   }
@@ -313,6 +314,7 @@ a.none {
 
   &:hover {
     color: inherit;
+    background: none;
     box-shadow: none;
   }
 }

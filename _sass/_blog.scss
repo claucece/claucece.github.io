@@ -338,10 +338,11 @@ $sketch-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
   gap: 4px;
   text-decoration: none;
   color: var(--ink);
-  background-image: none;
+  background: none;
 
   &:hover {
     color: var(--ink);
+    background: none;
     box-shadow: none;
   }
 

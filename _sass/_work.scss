@@ -572,6 +572,7 @@ $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
   &:hover {
     color: var(--ink);
+    background-color: transparent;
     background-image: sketch-box-ink('%23FFE98A');
     box-shadow: none;
     transform: rotate(0deg) translateY(-1px);

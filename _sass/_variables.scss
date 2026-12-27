@@ -39,7 +39,11 @@ $sketch-light: sketch-line-svg(0.45, 1, '%236B6180');
 @mixin sketch-line($side: top, $strength: light, $color: null) {
   border-#{$side}: 0;
   @if $color == null {
-    background-image: if($strength == strong, $sketch-strong, $sketch-light);
+    @if $strength == strong {
+      background-image: $sketch-strong;
+    } @else {
+      background-image: $sketch-light;
+    }
   } @else if $strength == strong {
     background-image: sketch-line-svg(0.85, 1.2, $color);
   } @else {

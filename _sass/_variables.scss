@@ -36,6 +36,13 @@ $on-laptop: 900px;
 $sketch-strong: sketch-line-svg(0.85, 1.2);
 $sketch-light: sketch-line-svg(0.45, 1, '%236B6180');
 
+@function sketch-vline-svg($opacity, $width, $color: '%231d1d1b') {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 1000' preserveAspectRatio='none'%3E%3Cpath d='M3,1 C1.6,120 4.4,240 3,360 S1.8,600 3.2,720 S4.2,900 2.7,999' fill='none' stroke='#{$color}' stroke-opacity='#{$opacity}' stroke-width='#{$width}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M3.7,6 C2.5,200 4.1,410 2.6,620 M3.5,650 C2.3,780 3.9,880 3.1,994' fill='none' stroke='#{$color}' stroke-opacity='#{$opacity * 0.65}' stroke-width='#{$width * 0.7}' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+$sketch-vstrong: sketch-vline-svg(0.85, 1.2);
+$sketch-vlight: sketch-vline-svg(0.45, 1, '%236B6180');
+
 // $color is optional: a URL-encoded colour such as '%234A5E3A' (= #4A5E3A). Without it, lines are ink.
 @mixin sketch-line($side: top, $strength: light, $color: null) {
   border-#{$side}: 0;
@@ -53,6 +60,24 @@ $sketch-light: sketch-line-svg(0.45, 1, '%236B6180');
   background-repeat: no-repeat;
   background-position: left $side;
   background-size: 100% 6px;
+}
+
+@mixin sketch-vline($side: left, $strength: light, $color: null) {
+  border-#{$side}: 0;
+  @if $color == null {
+    @if $strength == strong {
+      background-image: $sketch-vstrong;
+    } @else {
+      background-image: $sketch-vlight;
+    }
+  } @else if $strength == strong {
+    background-image: sketch-vline-svg(0.85, 1.2, $color);
+  } @else {
+    background-image: sketch-vline-svg(0.5, 1, $color);
+  }
+  background-repeat: no-repeat;
+  background-position: $side top;
+  background-size: 6px 100%;
 }
 
 @function sketch-frame-svg($opacity, $width) {

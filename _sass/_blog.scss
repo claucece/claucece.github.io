@@ -34,9 +34,21 @@ $sage: #4A5E3A;
 
 .blog-year {
   scroll-margin-top: 24px;
+  column-gap: 0;
 
   .work-section-head {
     top: 32px;
+    padding-right: 28px;
+  }
+
+  .work-section-head + .work-section-body {
+    padding-left: 36px;
+    @include v.sketch-vline(left, strong);
+
+    @include v.media-query(v.$on-laptop) {
+      padding-left: 0;
+      background-image: none;
+    }
   }
 }
 

@@ -101,7 +101,8 @@
       transform: rotate(0deg);
     }
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--ink);
       background: v.sketch-box-ink('%23FFE98A') center / 100% 100% no-repeat;
       box-shadow: none;
@@ -150,9 +151,10 @@
 }
 
 .page-title {
+  font-family: var(--serif-title);
   font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
 }
 
 .post-meta {
@@ -461,7 +463,7 @@ a.none {
   text-align: left;
 
   .not-found-code {
-    font-family: var(--serif-display);
+    font-family: var(--serif-title);
     font-size: clamp(4rem, 12vw, 8rem);
     line-height: 1;
     margin-bottom: 0.2em;

@@ -3,7 +3,7 @@ email: cherenkov@riseup.net
 description: >- # this means to ignore newlines until "baseurl:"
       The website of the cryptographer Sofía Celi.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "http://claucece.github.io/" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://sofiaceli.com"
 twitter_username: claucece
 github_username:  claucece
 

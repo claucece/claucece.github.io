@@ -22,11 +22,11 @@
 }
 
 .hero-title {
-  font-family: var(--serif-display);
-  font-weight: 300;
-  font-size: clamp(2.2rem, 6vw, 4.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.03em;
+  font-family: var(--serif-title);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5.8vw, 4.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
   margin-bottom: 18px;
 
   em {
@@ -36,7 +36,7 @@
 
 .hero-name {
   background: var(--sun);
-  padding: 0 0.12em;
+  padding: 0 0.14em;
   margin: 0 -0.04em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;

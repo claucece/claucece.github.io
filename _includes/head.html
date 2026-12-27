@@ -2,13 +2,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  {%- capture page_desc -%}{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | strip }}{% endif %}{%- endcapture -%}
   <title>{% if page.title %}{{ page.title }} · Sofía Celi{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | strip }}{% endif %}">
+  <meta name="description" content="{{ page_desc }}">
   <meta name="author" content="Sofía Celi">
   <meta name="keywords" content="Cryptography, Privacy, Security, Post-quantum">
 
   <meta property="og:title" content="{% if page.title %}{{ page.title }} · Sofía Celi{% else %}{{ site.title }}{% endif %}" />
-  <meta property="og:description" content="Sofía Celi - Cryptography" />
+  <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}" />
   <meta name="twitter:site" content="@claucece" />
@@ -19,10 +20,11 @@
 
   <link rel="icon" type="image/x-icon" href="{{ '/images/favicon.ico' | relative_url }}" />
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" title="Sofía Celi · Blog" href="{{ '/feed.xml' | relative_url }}" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
   {% if page.hand_titles %}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Nanum+Pen+Script&display=swap" />
   {% endif %}

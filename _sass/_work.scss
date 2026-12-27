@@ -66,16 +66,28 @@ $nav-wrap-min: 1200px;
 
   a {
     flex: none;
-    padding: 3px 10px;
-    border: 3px solid var(--rule);
+    border: 0;
+    padding: 4px 11px;
     font-family: var(--mono);
     font-size: 12px;
     letter-spacing: 0.05em;
     line-height: 1.5;
     text-decoration: none;
+    background: v.sketch-box-ink('none') center / 100% 100% no-repeat;
+    transform: rotate(-0.7deg);
+    transition: transform 0.15s ease;
 
-    &:hover {
-      border-color: var(--sun-deep);
+    &:nth-child(even) {
+      transform: rotate(0.6deg);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--ink);
+      background-color: transparent;
+      background-image: v.sketch-box-ink('%23FFE98A');
+      box-shadow: none;
+      transform: rotate(0deg) translateY(-1px);
     }
   }
 }
@@ -312,18 +324,17 @@ details.more {
   > summary {
     display: inline-block;
     margin: 6px 0 4px;
-    padding: 3px 12px;
-    border: 1px solid var(--rule);
+    padding: 4px 13px;
+    border: 0;
     font-family: var(--mono);
     font-size: 11px;
     letter-spacing: 0.04em;
+    line-height: 1.5;
     cursor: pointer;
     list-style: none;
-    background-image: linear-gradient(var(--sun), var(--sun));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 100% 0;
-    transition: background-size 0.25s ease;
+    background: v.sketch-box-ink('none') center / 100% 100% no-repeat;
+    transform: rotate(-0.6deg);
+    transition: transform 0.15s ease;
 
     &::-webkit-details-marker {
       display: none;
@@ -333,8 +344,10 @@ details.more {
       content: " ↓";
     }
 
-    &:hover {
-      background-size: 100% 100%;
+    &:hover,
+    &:focus-visible {
+      background-image: v.sketch-box-ink('%23FFE98A');
+      transform: rotate(0deg) translateY(-1px);
     }
   }
 
@@ -527,11 +540,9 @@ details.more {
   vertical-align: 1px;
 }
 
-$sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M3,5 C25,2 60,4 97,3 C98,14 96,27 96,36 C70,38 35,36 4,37 C2,26 4,14 3,5 Z' fill='%23F3E6EE' stroke='%237A4468' stroke-width='1.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3 C35,5 70,2 94,5 M98,7 C97,19 98,29 95,38 M92,38 C60,39 30,35 6,38 M2,34 C4,24 2,13 5,6' fill='none' stroke='%237A4468' stroke-width='0.8' stroke-opacity='0.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-
 @mixin sketched($tilt: -0.8deg) {
   border: 0;
-  background: $sketch-box center / 100% 100% no-repeat;
+  background: v.$sketch-box-plum center / 100% 100% no-repeat;
   transform: rotate($tilt);
 }
 
@@ -554,26 +565,6 @@ $sketch-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   }
 }
 
-
-.work-nav a {
-  border: 0;
-  padding: 4px 11px;
-  background: v.sketch-box-ink('none') center / 100% 100% no-repeat;
-  transform: rotate(-0.7deg);
-  transition: transform 0.15s ease;
-
-  &:nth-child(even) {
-    transform: rotate(0.6deg);
-  }
-
-  &:hover {
-    color: var(--ink);
-    background-color: transparent;
-    background-image: v.sketch-box-ink('%23FFE98A');
-    box-shadow: none;
-    transform: rotate(0deg) translateY(-1px);
-  }
-}
 
 .work-section-title,
 .page-content .work-section-title {

@@ -24,13 +24,25 @@
 .hero-title {
   font-family: var(--serif-title);
   font-weight: 400;
-  font-size: clamp(2.3rem, 5.8vw, 4.3rem);
+  font-size: clamp(2.8rem, 11.8vw, 4.3rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
   margin-bottom: 18px;
 
+  @include v.media-query(v.$on-palm) {
+    line-height: 1.08;
+  }
+
   em {
     font-style: italic;
+  }
+}
+
+.hero-break {
+  display: none;
+
+  @include v.media-query(v.$on-palm) {
+    display: inline;
   }
 }
 

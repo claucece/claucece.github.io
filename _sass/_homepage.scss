@@ -62,7 +62,10 @@
   display: inline-block;
 }
 
+$bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4,2.8 C28,1.2 66,3.2 97.8,1.4 C99.1,32 97.2,66 98.6,97.6 C70,99.4 32,96.8 1.5,98.8 C0.8,68 2.9,34 2.4,2.8 Z' fill='none' stroke='%231d1d1b' stroke-opacity='0.88' stroke-width='1.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M1.0,2.0 C32,3.5 68,0.9 99.0,2.3 M97.4,0.8 C98.9,35 96.7,68 98.9,99.0 M99.1,97.0 C66,98.6 34,99.3 0.9,97.7 M2.7,99.2 C1.1,66 3.3,32 1.5,1.1' fill='none' stroke='%231d1d1b' stroke-opacity='0.5' stroke-width='1.05' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+
 .bio {
+  position: relative;
   max-width: 560px;
   display: flex;
   flex-direction: column;
@@ -70,17 +73,30 @@
   font-size: 18.5px;
   line-height: 1.65;
   font-weight: 300;
-  padding: 2rem;
+  padding: 2.2rem 2.3rem;
   background: rgba(v.$bg, 0.82);
   box-shadow: 0 0 36px 28px rgba(v.$bg, 0.82);
-  background-image: v.$sketch-frame-strong;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  transform: rotate(0.7deg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    background: $bio-sketch-frame center / 100% 100% no-repeat;
+    transform: rotate(0.4deg) skewX(1.2deg);
+    pointer-events: none;
+  }
 
   @include v.media-query(v.$on-palm) {
     font-size: 17px;
-    padding: 1.25rem 1rem;
+    padding: 1.5rem 1.35rem;
     box-shadow: 0 0 20px 12px rgba(v.$bg, 0.82);
+    transform: rotate(0.4deg);
+
+    &::before {
+      inset: -2px;
+      transform: rotate(0.3deg) skewX(0.8deg);
+    }
   }
 }
 

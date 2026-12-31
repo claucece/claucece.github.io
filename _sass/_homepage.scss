@@ -155,7 +155,7 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
   }
 
   .sun-disc { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.35; stroke-width: 1; }
-  .sun-ring { fill: none; stroke: #E8C547; stroke-opacity: 0.6; stroke-width: 1; }
+  .sun-ring { fill: none; stroke: #C9B27A; stroke-opacity: 0.6; stroke-width: 1; }
   .ink { fill: v.$ink-soft; }
 
   .plant {
@@ -173,7 +173,7 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
   .flower.white { fill: #ffffff; }
 
   .boat-jib { stroke: v.$ink-soft; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
-  .boat-flag { fill: #FFC578; stroke: #000000; stroke-width: 0.2; }
+  .boat-flag { fill: #D6BE8A; stroke: #000000; stroke-width: 0.2; }
   .boat-fine { fill: none; stroke: v.$plum; stroke-width: 0.2; stroke-linecap: round; }
 
   .dog-solid { fill: v.$ink-soft; }
@@ -181,5 +181,5 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
   .dog-line { fill: none; stroke: v.$ink-soft; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .dog-line.light { stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1.1; }
   .dog-ear { fill: v.$ink-soft; stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1.1; stroke-linejoin: round; }
-  .dog-eye { fill: #FFD84D; }
+  .dog-eye { fill: #DFC793; }
 }

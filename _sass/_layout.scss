@@ -97,14 +97,14 @@
     }
 
     &[aria-current="page"] {
-      background: v.sketch-box-ink('%23FFE98A') center / 100% 100% no-repeat;
+      background: v.sketch-box-ink('%23EDE8D2') center / 100% 100% no-repeat;
       transform: rotate(0deg);
     }
 
     &:hover,
     &:focus-visible {
       color: var(--ink);
-      background: v.sketch-box-ink('%23FFE98A') center / 100% 100% no-repeat;
+      background: v.sketch-box-ink('%23EDE8D2') center / 100% 100% no-repeat;
       box-shadow: none;
       transform: rotate(0deg) translateY(-1px);
     }
@@ -562,7 +562,7 @@ a.none {
 .portrait-tint {
   position: relative;
   display: block;
-  background: #FFE8CA;
+  background: #C3D9E8;
 
   img,
   .page-content & img {

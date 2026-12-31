@@ -322,10 +322,10 @@ function buildScene() {
   svg.innerHTML = `
     <defs>
       <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(40)">
-        <line x1="0" y1="0" x2="0" y2="5" stroke="#6B6180" stroke-opacity="0.36" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="5" style="stroke: var(--plum)" stroke-opacity="0.36" stroke-width="1"/>
       </pattern>
       <pattern id="hatch-light" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-35)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#6B6180" stroke-opacity="0.2" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="7" style="stroke: var(--plum)" stroke-opacity="0.2" stroke-width="1"/>
       </pattern>
     </defs>
 

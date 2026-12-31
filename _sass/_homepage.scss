@@ -156,7 +156,12 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
   .sun-disc { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.35; stroke-width: 1; }
   .sun-ring { fill: none; stroke: #C9B27A; stroke-opacity: 0.6; stroke-width: 1; }
+  .sun-ray { fill: none; stroke: #C9B27A; stroke-opacity: 0.62; stroke-width: 0.95; stroke-linecap: round; }
   .ink { fill: v.$ink-soft; }
+
+  .condor-body { fill: v.$ink-soft; stroke: v.$ink-soft; stroke-width: 0.6; stroke-linejoin: round; }
+  .condor-wing-bar { fill: none; stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1; stroke-linecap: round; }
+  .condor-collar { fill: none; stroke: #ffffff; stroke-opacity: 0.92; stroke-width: 1.5; stroke-linecap: round; }
 
   .plant {
     fill: none;
@@ -169,12 +174,15 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
   }
 
   .plant.plant-fill { fill: var(--bg); }
+  .frailejon { fill: var(--bg); stroke: v.$plum; stroke-opacity: 0.75; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .flower { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.6; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+  .flower.chuquiragua { fill: v.$sun-deep; stroke: v.$ink-soft; stroke-opacity: 0.55; }
   .flower.white { fill: #ffffff; }
 
   .boat-jib { stroke: v.$ink-soft; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
   .boat-flag { fill: #D6BE8A; stroke: #000000; stroke-width: 0.2; }
-  .boat-fine { fill: none; stroke: v.$plum; stroke-width: 0.2; stroke-linecap: round; }
+  .boat-fine { fill: none; stroke: v.$plum; stroke-width: 0.25; stroke-linecap: round; }
+  .boat-lash { fill: none; stroke: v.$ink-soft; stroke-opacity: 0.48; stroke-width: 0.75; stroke-linecap: round; }
 
   .dog-solid { fill: v.$ink-soft; }
   .dog-tail { fill: none; stroke: v.$ink-soft; stroke-width: 3; stroke-linecap: round; }

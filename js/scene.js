@@ -115,7 +115,8 @@ function pine(x, y, scale, i) {
   </g>`;
 }
 
-const leafyTrunk = `<path class="sc-line" transform="translate(-52,-112)" d="M49.5,112l.5-34M54.5,112l-.5-34M53,84l8-16"/>`;
+// Slightly gnarled Polylepis (Andean paper-bark tree) trunk with original hand-drawn canopy
+const leafyTrunk = `<path class="sc-line" transform="translate(-52,-112)" d="M48.5,112 C50.5,101 47.5,91 50.5,78 M54.5,112 C53,101 55.5,91 53.5,78 M51,92 C45,86 41,82 37,76 M53.5,85 C58,79 61,74 64,68"/>`;
 const leafyCanopy = `<g transform="translate(-52,-112)">
         <path class="sc-fill sc-line" d="M29.8,69.3c-6.9-1.2-10.4-6.1-7-13,.6-1.3.4-5.7,1.4-6.7-2.5-9.4,1-18.6,10.5-21.1,1.7-.4,3.3.5,5.1.6,2.7-7.1,13.7-10.3,20.7-6,1.3.8,6.1,6.2,7.1,7.3,11.3-.8,13.7,1.4,14.7,10.5.1,1.7-.5,5.8-.8,7.4,1.6,3,7.4,12.5,2,18.8-1,1.1-2.2,3.3-3.5,4.1-1.2,7.5-4.6,10.3-11.9,10.2s-4.9-1.6-6.1-2.2c-4.1,5.5-13.8,7.5-19.3,3.5-1.1-.8-.1-2.9-.9-4-5,2.3-11.7.6-15-3.8S29.9,70.4,29.8,69.3Z"/>
         <path class="sc-line soft" d="M58,68c6.2,2.2,13.1-1,15.4-7.2.3-.9.5-1.9.6-2.8M34,50c0-5.5,4.5-10,10-10M48,60c4.1.6,8-2,9-6"/>
@@ -147,19 +148,28 @@ function dog() {
     <circle cx="19.5" cy="-25.8" r="1.2" class="dog-eye"/>`;
 }
 
+// Minimalist Andean balsa de totora (reed sailboat) preserving the original hatched hand-drawn feel
 function boat() {
-  const hull = "M-32,-4 L32,-4 C28,4 18,7 0,7 C-18,7 -28,4 -32,-4 Z";
+  const hull = "M-35,-12 C-30,-4 -19,-3 0,-3 C19,-3 30,-4 35,-12 C33,1 21,7 0,7 C-21,7 -33,1 -35,-12 Z";
   return `
-    <path class="sc-fill sc-line" d="M2,-50 C14,-36 20,-21 22,-9 L2,-9 Z"/>
-    <path class="sc-line soft" d="M2,-38 L16,-30 M2,-25 L20,-19"/>
-    <path class="boat-fine" stroke-opacity="0.45" d="M9.8,-21 L19.9,-17.2 M10.5,-19.7 L20.6,-15.9 M11.8,-13.4 L21.9,-9.6 M12,-13.9 L22.1,-10.2"/>
-    <path class="sc-fill boat-jib" d="M-2.7,-45.3 q-9.7,19.9 -16.6,36.6 l17.9,-0.6 L-2.7,-45.3 Z"/>
-    <path class="sc-line" d="M0,-4 L0,-53"/>
-    <path class="boat-flag" d="M0,-53 l9,2.5 -9,2.5 V-53 Z"/>
+    <path class="sc-line" d="M-1,-3 L-1,-52"/>
+    <path class="boat-flag" d="M-1,-52 l9,2.5 -9,2.5 V-52 Z"/>
+    <path class="sc-fill sc-line" d="M-12,-46 C-1,-47 10,-46 19,-44 C22,-32 23,-20 20,-9 L-14,-9 C-12,-21 -12,-34 -12,-46 Z"/>
+    <path class="sc-line soft" d="M-12,-34 C0,-35 11,-34 21,-32 M-13,-22 C0,-23 11,-22 22,-20"/>
+    <path class="boat-fine" stroke-opacity="0.45" d="M6,-22 L19,-18.5 M6.8,-20.2 L19.8,-16.8 M7.8,-14 L20.4,-10.8 M8,-12.4 L19.6,-9.5"/>
     <path class="sc-fill sc-line" d="${hull}"/>
     <path class="sc-hatch" d="${hull}"/>
-    <path class="boat-fine" stroke-opacity="0.22" d="M9.1,6.6 L13.6,1 M16.9,5.9 L21.4,0.3 M19.9,4.6 L24.4,-1 M20.6,4.9 L26.9,-2.8 M21.8,4.7 L27.8,-2.9"/>
+    <path class="boat-lash" d="M-21,-3 C-21,1 -20,3 -18,5 M-11,-3 C-11,1 -10,4 -9,6 M0,-3 L0,6.5 M11,-3 C11,1 10,4 9,6 M21,-3 C21,1 20,3 18,5"/>
+    <path class="boat-fine" stroke-opacity="0.24" d="M9.1,6.6 L13.6,1 M16.9,5.9 L21.4,0.3 M19.9,4.6 L24.4,-1"/>
     <path class="sc-line plum" stroke-opacity="0.22" d="M-30,12 L30,12 M-18,16 L18,16"/>`;
+}
+
+// Soaring Andean Condor (minimalist sweeping silhouette with splayed wingtips & white collar)
+function condor() {
+  return `
+    <path class="condor-body" d="M-28,-5 C-22,-7 -13,-6.5 -4,-2.5 C-1.5,-1.5 0.5,-2.5 2,-4.8 C3.4,-6.4 5.2,-6.8 6.4,-5.8 C5.2,-4.6 4,-3.2 4.2,-2.2 C12,-5.5 20,-6 28,-3.2 L24.5,-1.8 L27.5,-0.5 L23,-0.2 L25,1.2 L20,0.6 C14,-0.6 8.5,0 3.5,2.2 L5.2,7.2 C2.2,8.4 -1.4,8.4 -4.2,7 L-2.4,2.2 C-7.8,0 -14,-0.8 -20,0.5 L-24.5,1.2 L-22,-0.2 L-27,-0.8 L-23.5,-2 L-28,-3.2 Z"/>
+    <path class="condor-collar" d="M0.6,-2.8 C2,-2.2 3.2,-2.2 4.2,-2.7"/>
+    <path class="condor-wing-bar" d="M-19,-3.4 C-13,-4.2 -8,-3.4 -4,-1.8 M6.5,-2.2 C11.5,-3.6 17,-3.6 21,-2.2"/>`;
 }
 
 function waveRow(y, amp, period, opacity, dur, dir) {
@@ -181,6 +191,27 @@ const mountainArt = `<g transform="translate(-642,-318)">
       <path class="snow" d="M598.8,30.4l28.8-18.4s9.2-4,32.4,3.7,28.8,14.7,28.8,14.7c0,0,50.4,53.7,50.4,64.2s-21.6-6.1-21.6-6.1c-7.2,24.5-17.8,18.6-21.6,3.1s-21.6-3.1-21.6-3.1c-5.8,59.8-19.2,32.6-28.8,0,0,0-15.7,8.6-25.2-3.1s-12.9,3.9-25.2-3-28.2,8.5-39.6,6.1S598.8,30.4,598.8,30.4Z"/>
     </g>`;
 
+// Subtle Inti sun rays (alternating short straight & gently wavy rays)
+function intiRays(cx, cy, rInner, rOuter) {
+  let d = "";
+  const count = 12;
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const x1 = cx + ca * rInner, y1 = cy + sa * rInner;
+    const x2 = cx + ca * rOuter, y2 = cy + sa * rOuter;
+    if (i % 2 === 0) {
+      d += `M${n(x1)},${n(y1)} L${n(x2)},${n(y2)} `;
+    } else {
+      const midR = (rInner + rOuter) / 2;
+      const px = -sa * 2.4, py = ca * 2.4;
+      const xm = cx + ca * midR + px, ym = cy + sa * midR + py;
+      d += `M${n(x1)},${n(y1)} Q${n(xm)},${n(ym)} ${n(x2)},${n(y2)} `;
+    }
+  }
+  return d;
+}
+
 function seeded(seed) {
   return () => {
     seed = (seed + 0x6D2B79F5) | 0;
@@ -190,46 +221,58 @@ function seeded(seed) {
   };
 }
 
-function grassTuft(r) {
-  const blades = 2 + Math.floor(r() * 4);
+// Pajonal (wind-swept Andean páramo bunchgrass)
+function pajonalTuft(r) {
+  const blades = 3 + Math.floor(r() * 4);
   let d = "";
+  const wind = 1.6 + r() * 2.2;
   for (let b = 0; b < blades; b++) {
-    const bx = (r() - 0.5) * 4;
-    const hgt = 3.5 + r() * 6.5;
-    const lean = (r() - 0.5) * 7 + (b - blades / 2) * 1.3;
-    d += `M${n(bx)},0 Q${n(bx + lean * 0.2)},${n(-hgt * 0.6)} ${n(bx + lean)},${n(-hgt)} `;
+    const bx = (r() - 0.5) * 4.5;
+    const hgt = 4.5 + r() * 7.5;
+    const lean = wind + (b - blades / 2) * 1.9 + (r() - 0.5) * 3;
+    d += `M${n(bx)},0 Q${n(bx + lean * 0.28)},${n(-hgt * 0.65)} ${n(bx + lean)},${n(-hgt)} `;
   }
   return `<path class="plant" d="${d}"/>`;
 }
 
-function sprout(r) {
-  const hgt = 6 + r() * 7;
-  const bend = (r() - 0.5) * 5;
-  let d = `M0,0 Q${n(bend * 0.3)},${n(-hgt * 0.5)} ${n(bend)},${n(-hgt)}`;
-  const leaves = 1 + Math.floor(r() * 3);
-  let side = r() > 0.5 ? 1 : -1;
-  for (let k = 0; k < leaves; k++) {
-    const ly = -hgt * (0.3 + k * 0.24 + r() * 0.08);
-    const lx = bend * (-ly / hgt) ** 2;
-    const len = 3 + r() * 2.5;
-    d += ` M${n(lx)},${n(ly)} q${n(side * len * 0.45)},${n(-len * 0.7)} ${n(side * len)},${n(-len * 0.35)} q${n(-side * len * 0.45)},${n(len * 0.45)} ${n(-side * len)},${n(len * 0.35)}`;
-    side = -side;
+// Frailejón (Espeletia — iconic Andean páramo rosette on a slender stem)
+function frailejon(r) {
+  const stemH = 5.5 + r() * 6.5;
+  const rx = 3.8 + r() * 1.8;
+  let d = `M0,0 L0,${n(-stemH)} `;
+  // Radiating rosette crown
+  const petals = 7;
+  for (let k = 0; k < petals; k++) {
+    const a = -Math.PI + (k / (petals - 1)) * Math.PI;
+    const lx = Math.cos(a) * rx;
+    const ly = -stemH + Math.sin(a) * (rx * 0.78) - 1;
+    d += `M0,${n(-stemH)} L${n(lx)},${n(ly)} `;
   }
-  return `<path class="plant" d="${d}"/>`;
+  const hasStalk = r() > 0.45;
+  const stalk = hasStalk
+    ? `<path class="plant" d="M0,${n(-stemH - rx * 0.6)} Q${n((r() - 0.5) * 3)},${n(-stemH - rx - 3)} ${n((r() - 0.5) * 2.5)},${n(-stemH - rx - 5.5)}"/><circle class="flower" cx="${n((r() - 0.5) * 2)}" cy="${n(-stemH - rx - 6)}" r="1.2"/>`
+    : "";
+  return `<path class="frailejon" d="${d}"/>${stalk}`;
 }
 
-function flower(r) {
-  const hgt = 7 + r() * 7;
-  const bend = (r() - 0.5) * 5;
-  const head = 1.3 + r() * 1;
-  const tone = r() > 0.35 ? "" : " white";
-  return `<path class="plant" d="M0,0 Q${n(bend * 0.2)},${n(-hgt * 0.6)} ${n(bend)},${n(-hgt)}"/>
-      <circle class="flower${tone}" cx="${n(bend)}" cy="${n(-hgt - head * 0.6)}" r="${n(head)}"/>`;
+// Chuquiragua (Flor nacional de los Andes — slender stem with ochre starburst blossom)
+function chuquiragua(r) {
+  const hgt = 7.5 + r() * 6.5;
+  const bend = (r() - 0.4) * 5;
+  const head = 1.6 + r() * 0.9;
+  const isChuqui = r() > 0.4;
+  const cls = isChuqui ? " chuquiragua" : (r() > 0.5 ? "" : " white");
+  const bx = bend, by = -hgt;
+  const rays = isChuqui
+    ? `<path class="plant" d="M${n(bx)},${n(by)} l-2,-2.2 M${n(bx)},${n(by)} l0,-2.8 M${n(bx)},${n(by)} l2,-2.2"/>`
+    : "";
+  return `<path class="plant" d="M0,0 Q${n(bend * 0.2)},${n(-hgt * 0.6)} ${n(bx)},${n(by)}"/>${rays}
+      <circle class="flower${cls}" cx="${n(bx)}" cy="${n(by - head * 0.5)}" r="${n(head)}"/>`;
 }
 
-function bush(r) {
-  const wd = 7 + r() * 8, ht = 3.5 + r() * 4, peak = (r() - 0.5) * wd * 0.5;
-  return `<path class="plant plant-fill" d="M${n(-wd / 2)},0 C${n(-wd / 2)},${n(-ht * 0.9)} ${n(peak - wd * 0.2)},${n(-ht * 1.2)} ${n(peak)},${n(-ht)} C${n(peak + wd * 0.15)},${n(-ht * 1.25)} ${n(wd / 2)},${n(-ht * 0.8)} ${n(wd / 2)},0 Z"/>`;
+function cushion(r) {
+  const wd = 7 + r() * 8, ht = 3.2 + r() * 3.5, peak = (r() - 0.5) * wd * 0.5;
+  return `<path class="plant plant-fill" d="M${n(-wd / 2)},0 C${n(-wd / 2)},${n(-ht * 0.9)} ${n(peak - wd * 0.2)},${n(-ht * 1.15)} ${n(peak)},${n(-ht)} C${n(peak + wd * 0.15)},${n(-ht * 1.2)} ${n(wd / 2)},${n(-ht * 0.8)} ${n(wd / 2)},0 Z"/>`;
 }
 
 function pebble(r) {
@@ -243,17 +286,17 @@ function groundPlants(xa, xb, y, s) {
   let x = xa + r() * 8;
   while (x < xb) {
     const pick = r();
-    const sc = s * (0.95 + r() * 0.6);
+    const sc = s * (0.95 + r() * 0.55);
     let art;
-    if (pick < 0.48) art = grassTuft(r);
-    else if (pick < 0.66) art = sprout(r);
-    else if (pick < 0.79) art = flower(r);
-    else if (pick < 0.9) art = bush(r);
+    if (pick < 0.44) art = pajonalTuft(r);
+    else if (pick < 0.66) art = frailejon(r);
+    else if (pick < 0.81) art = chuquiragua(r);
+    else if (pick < 0.91) art = cushion(r);
     else art = pebble(r);
-    const sway = pick < 0.79 ? spin(n(2 + r() * 3), 0, 0, n(3 + r() * 3), n(-r() * 5)) : "";
+    const sway = pick < 0.81 ? spin(n(1.8 + r() * 2.6), 0, 0, n(3.2 + r() * 3), n(-r() * 5)) : "";
     out += `<g transform="translate(${n(x)},${n(y)}) scale(${n(sc * 100) / 100})"><g>${art}${sway}</g></g>`;
     // uneven spacing: sometimes a clump, sometimes a gap
-    x += r() < 0.35 ? 2.5 + r() * 4.5 : 7 + r() * 19;
+    x += r() < 0.35 ? 3 + r() * 4.5 : 8 + r() * 18;
   }
   return out;
 }
@@ -268,7 +311,9 @@ function buildScene() {
   const mh = H - peakY;
   const leftX = peakX - bh * 1.15;
   const rightX = peakX + bh * 0.95;
-  const sunX = peakX + bh * 0.6, sunY = peakY + mh * 0.12, sunR = 34 * s;
+  const sunR = 34 * s;
+  const sunX = Math.min(w - (sunR + 24 * s), peakX + bh * (isNarrow() ? 0.5 : 0.6));
+  const sunY = peakY + mh * (isNarrow() ? -0.06 : 0.12);
 
   let reflection = "";
   for (let i = 1; i <= 5; i++) {
@@ -300,8 +345,6 @@ function buildScene() {
   const plants = groundPlants(x0 + ease * 0.8, x1 - ease * 0.8, bankTop + 0.5, s);
 
   const cloudShape = bumpy([[-44, 0], [-36, -14], [-16, -24], [8, -22], [28, -14], [44, 0]], false);
-  // The position is a static transform; the animation only adds a gentle drift on top,
-  // so if a browser skips the animation the cloud still sits in the right place.
   const cloud = (x, y, scale, dur, begin) => `<g transform="translate(${n(x)},${n(y)})">
       <g>
         <g transform="scale(${n(scale * 100) / 100})"><path class="sc-fill sc-line" d="${cloudShape}"/><path class="sc-line soft" d="M-24,-6 a10,10 0 0 1 12,-8 M6,-8 a9,9 0 0 1 10,-6"/></g>
@@ -309,14 +352,28 @@ function buildScene() {
       </g>
     </g>`;
 
-  const dogX = w * 0.695;
+  // Soaring Andean condor riding a thermal near the volcano peak
+  const condorX = isNarrow() ? w * 0.44 : w * 0.62;
+  const condorY = isNarrow() ? peakY - mh * 0.1 : peakY - mh * 0.08;
+  const condorMarkup = `<g transform="translate(${n(condorX)},${n(condorY)})">
+      <g>
+        <g transform="scale(${n(s * 88) / 100})">
+          ${condor()}
+          <animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="-28 4;28 -6;-28 4" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="30s" repeatCount="indefinite"/>
+      </g>
+    </g>`;
 
+  const dogX = w * 0.695;
   const boatX = w * 0.82, boatY = H + 40;
 
   let waves = "";
   for (let i = 0; i < 4; i++) {
     waves += waveRow(H + 18 + i * 20, 2 - i * 0.3, 170 + i * 30, n((0.3 - i * 0.06) * 100) / 100, 9 + i * 2, i % 2 ? -1 : 1);
   }
+
+  const raysPath = intiRays(sunX, sunY, sunR + 8 * s, sunR + 21 * s);
 
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.innerHTML = `
@@ -332,10 +389,13 @@ function buildScene() {
     ${isNarrow() ? "" : cloud(w * 0.66, h * 0.2, 1.1 * s, 46, -10) + cloud(w * 0.88, h * 0.12, 0.8 * s, 60, -35)}
 
     <g class="sun">
-      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 22 * s)}" class="sun-ring" stroke-dasharray="2 6"/>
-      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 11 * s)}" class="sun-ring"/>
+      <path d="${raysPath}" class="sun-ray"/>
+      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 24 * s)}" class="sun-ring" stroke-dasharray="2 7"/>
+      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 6 * s)}" class="sun-ring"/>
       <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR)}" class="sun-disc"/>
     </g>
+
+    ${condorMarkup}
 
     <g transform="translate(${n(peakX)},${n(H)}) scale(${n((bh / 360) * 1000) / 1000},${n((mh / 306) * 1000) / 1000})">
       ${mountainArt}

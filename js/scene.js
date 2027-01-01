@@ -17,17 +17,31 @@ function resizeCanvas() {
   document.getElementById("scene-svg").style.height = h + "px";
 }
 
+let sunHit = { x: -9999, y: -9999, r: 0 };
+
+function overSun(clientX, clientY) {
+  return Math.hypot(clientX - sunHit.x, clientY - sunHit.y) <= sunHit.r;
+}
+
 window.addEventListener("pointermove", (e) => {
   pointer.tx = e.clientX;
   pointer.ty = e.clientY;
+  const interactive = e.target && e.target.closest && e.target.closest("a, button, .bio");
+  document.body.style.cursor = !interactive && overSun(e.clientX, e.clientY) ? "pointer" : "";
 });
 window.addEventListener("pointerleave", () => {
   pointer.tx = -9999;
   pointer.ty = -9999;
+  document.body.style.cursor = "";
+});
+document.addEventListener("click", (e) => {
+  if (e.target && e.target.closest && e.target.closest("a, button, .bio, .sun-toggle")) return;
+  if (overSun(e.clientX, e.clientY)) toggleNight();
 });
 
 const isNarrow = () => w < 640;
 const horizonY = () => h * (isNarrow() ? 0.72 : 0.78);
+const isNight = () => document.documentElement.classList.contains("scene-night");
 
 let t = 0;
 
@@ -35,8 +49,13 @@ function drawLattice(horizonY) {
   const spacing = 40;
   const cols = Math.ceil(w / spacing) + 2;
   const rows = Math.ceil(horizonY / spacing) + 2;
-  ctx.strokeStyle = "rgba(107, 97, 128, 0.32)";
-  ctx.fillStyle = "rgba(107, 97, 128, 0.34)";
+  if (isNight()) {
+    ctx.strokeStyle = "rgba(186, 212, 232, 0.14)";
+    ctx.fillStyle = "rgba(245, 236, 203, 0.24)";
+  } else {
+    ctx.strokeStyle = "rgba(107, 97, 128, 0.32)";
+    ctx.fillStyle = "rgba(107, 97, 128, 0.34)";
+  }
   ctx.lineWidth = 0.5;
 
   const pts = [];
@@ -148,7 +167,37 @@ function dog() {
     <circle cx="19.5" cy="-25.8" r="1.2" class="dog-eye"/>`;
 }
 
-// Minimalist Andean balsa de totora (reed sailboat) preserving the original hatched hand-drawn feel
+// Delicate long-tailed quinde (Andean hummingbird) hovering beside a tall chuquiragua blossom
+function quindeWithFlower() {
+  return `
+    <!-- Tall chuquiragua blossom on the bank -->
+    <g>
+      <path class="plant" d="M-18,0 Q-17,-9 -15,-18 M-15,-18 l-2.4,-2.6 M-15,-18 l0,-3.2 M-15,-18 l2.4,-2.6"/>
+      <circle class="flower chuquiragua" cx="-15" cy="-19.4" r="2.1"/>
+      ${spin(2.2, -18, 0, 4.4, -1.2)}
+    </g>
+    <!-- Hovering long-tailed quinde facing the chuquiragua -->
+    <g transform="translate(-1,-31) scale(0.45)">
+      <g>
+        <g>
+          <path class="quinde-wing-back" d="M2,-5 C8,-12 16,-16 23,-15 C19,-10 12,-6 4,-3 Z"/>
+          <animateTransform attributeName="transform" type="rotate" values="-16 2 -4;14 2 -4;-16 2 -4" dur="0.18s" repeatCount="indefinite"/>
+        </g>
+        <g>
+          <path class="quinde-wing" d="M0,-4 C4,-13 12,-19 20,-19 C17,-12 10,-6 2,-2 Z"/>
+          <path class="sc-line soft" d="M4,-6 C9,-11 14,-15 18,-17"/>
+          <animateTransform attributeName="transform" type="rotate" values="16 1 -3;-18 1 -3;16 1 -3" dur="0.16s" repeatCount="indefinite"/>
+        </g>
+        <path class="quinde-bill" d="M-8.5,-5.5 L-22,-5.8"/>
+        <path class="quinde-body" d="M-8.5,-5.5 C-8,-8 -5,-9 -2.5,-7.5 C0,-6 3,-3.5 5.5,0.5 C8.5,5 13,9 19,12.5 C14,11 9.5,8.5 6.5,5.5 C8.5,9 11,12.5 14.5,15 C10,12.5 6,9 3,4.5 C-1,3.5 -4.5,1.5 -6.5,-1.5 C-7.8,-3.2 -8.5,-4.2 -8.5,-5.5 Z"/>
+        <path class="quinde-gorget" d="M-7.4,-3.4 C-6.2,-1.4 -4.4,0 -2.4,0.8"/>
+        <circle class="quinde-eye" cx="-5.8" cy="-6" r="0.8"/>
+        <animateTransform attributeName="transform" type="translate" values="0 -1.5;1.5 1.5;-1 -0.5;0 -1.5" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/>
+      </g>
+    </g>`;
+}
+
+// Minimalist Andean balsa de totora (reed sailboat) + night lantern glow
 function boat() {
   const hull = "M-35,-12 C-30,-4 -19,-3 0,-3 C19,-3 30,-4 35,-12 C33,1 21,7 0,7 C-21,7 -33,1 -35,-12 Z";
   return `
@@ -161,7 +210,14 @@ function boat() {
     <path class="sc-hatch" d="${hull}"/>
     <path class="boat-lash" d="M-21,-3 C-21,1 -20,3 -18,5 M-11,-3 C-11,1 -10,4 -9,6 M0,-3 L0,6.5 M11,-3 C11,1 10,4 9,6 M21,-3 C21,1 20,3 18,5"/>
     <path class="boat-fine" stroke-opacity="0.24" d="M9.1,6.6 L13.6,1 M16.9,5.9 L21.4,0.3 M19.9,4.6 L24.4,-1"/>
-    <path class="sc-line plum" stroke-opacity="0.22" d="M-30,12 L30,12 M-18,16 L18,16"/>`;
+    <path class="sc-line plum" stroke-opacity="0.22" d="M-30,12 L30,12 M-18,16 L18,16"/>
+    <!-- Warm bow lantern (visible in Andean night mode) -->
+    <g class="boat-lantern">
+      <circle cx="24" cy="-9" r="14" class="lantern-halo"/>
+      <path d="M24,-6 L24,-10" stroke="#DCE7F0" stroke-width="0.7" stroke-opacity="0.7"/>
+      <circle cx="24" cy="-9" r="2.2" class="lantern-core"/>
+      <path class="lantern-reflect" d="M16,11 L30,11 M19,15 L28,15 M21,19 L26,19" stroke-opacity="0.48"/>
+    </g>`;
 }
 
 // Soaring Andean Condor (minimalist sweeping silhouette with splayed wingtips & white collar)
@@ -170,6 +226,51 @@ function condor() {
     <path class="condor-body" d="M-28,-5 C-22,-7 -13,-6.5 -4,-2.5 C-1.5,-1.5 0.5,-2.5 2,-4.8 C3.4,-6.4 5.2,-6.8 6.4,-5.8 C5.2,-4.6 4,-3.2 4.2,-2.2 C12,-5.5 20,-6 28,-3.2 L24.5,-1.8 L27.5,-0.5 L23,-0.2 L25,1.2 L20,0.6 C14,-0.6 8.5,0 3.5,2.2 L5.2,7.2 C2.2,8.4 -1.4,8.4 -4.2,7 L-2.4,2.2 C-7.8,0 -14,-0.8 -20,0.5 L-24.5,1.2 L-22,-0.2 L-27,-0.8 L-23.5,-2 L-28,-3.2 Z"/>
     <path class="condor-collar" d="M0.6,-2.8 C2,-2.2 3.2,-2.2 4.2,-2.7"/>
     <path class="condor-wing-bar" d="M-19,-3.4 C-13,-4.2 -8,-3.4 -4,-1.8 M6.5,-2.2 C11.5,-3.6 17,-3.6 21,-2.2"/>`;
+}
+
+// Southern Cross (Crux / Chakana) + Pointers + quiet highland starfield (shown in night mode)
+function nightStars(w, H, peakX, peakY, s) {
+  const cx = isNarrow() ? w * 0.28 : w * 0.55;
+  const cy = isNarrow() ? Math.max(88, peakY - 90) : Math.max(96, h * 0.21);
+  const sc = s * (isNarrow() ? 0.85 : 1);
+
+  // Crux (Southern Cross) stars relative to (cx, cy): Gacrux (top), Acrux (bottom), Mimosa (left), Imai (right), Epsilon
+  const gacrux = [cx + 4 * sc, cy - 30 * sc];
+  const acrux = [cx - 4 * sc, cy + 32 * sc];
+  const mimosa = [cx - 24 * sc, cy - 4 * sc];
+  const imai = [cx + 22 * sc, cy - 8 * sc];
+  const eps = [cx + 12 * sc, cy + 8 * sc];
+  // Alpha & Beta Centauri (Southern Pointers)
+  const hadar = [cx - 56 * sc, cy + 20 * sc];
+  const rigil = [cx - 78 * sc, cy + 30 * sc];
+
+  const spark = (x, y, r) => `<g transform="translate(${n(x)},${n(y)})">
+      <path d="M0,${n(-r * 2.3)} L${n(r * 0.45)},${n(-r * 0.45)} L${n(r * 2.3)},0 L${n(r * 0.45)},${n(r * 0.45)} L0,${n(r * 2.3)} L${n(-r * 0.45)},${n(r * 0.45)} L${n(-r * 2.3)},0 L${n(-r * 0.45)},${n(-r * 0.45)} Z" class="star-dot"/>
+    </g>`;
+
+  const r = seeded(29);
+  let field = "";
+  const count = isNarrow() ? 14 : 24;
+  for (let i = 0; i < count; i++) {
+    const sx = w * (isNarrow() ? 0.06 + r() * 0.88 : 0.36 + r() * 0.6);
+    const sy = 28 + r() * (Math.max(120, peakY - 24));
+    const sr = 0.7 + r() * 1.05;
+    const op = n(0.35 + r() * 0.55);
+    field += `<circle cx="${n(sx)}" cy="${n(sy)}" r="${n(sr)}" class="star-dot" opacity="${op}"/>`;
+  }
+
+  return `<g class="night-stars" aria-hidden="true">
+      ${field}
+      <!-- Southern Cross (Crux / Chakana) -->
+      <path class="star-line" d="M${n(gacrux[0])},${n(gacrux[1])} L${n(acrux[0])},${n(acrux[1])} M${n(mimosa[0])},${n(mimosa[1])} L${n(imai[0])},${n(imai[1])}"/>
+      ${spark(acrux[0], acrux[1], 2.2)}
+      ${spark(mimosa[0], mimosa[1], 1.9)}
+      ${spark(gacrux[0], gacrux[1], 1.8)}
+      ${spark(imai[0], imai[1], 1.5)}
+      <circle cx="${n(eps[0])}" cy="${n(eps[1])}" r="1.2" class="star-dot" opacity="0.85"/>
+      <!-- Pointers (Alpha & Beta Centauri) -->
+      ${isNarrow() ? "" : `<path class="star-line" d="M${n(rigil[0])},${n(rigil[1])} L${n(hadar[0])},${n(hadar[1])}"/>${spark(rigil[0], rigil[1], 1.9)}${spark(hadar[0], hadar[1], 1.6)}`}
+    </g>`;
 }
 
 function waveRow(y, amp, period, opacity, dur, dir) {
@@ -240,7 +341,6 @@ function frailejon(r) {
   const stemH = 5.5 + r() * 6.5;
   const rx = 3.8 + r() * 1.8;
   let d = `M0,0 L0,${n(-stemH)} `;
-  // Radiating rosette crown
   const petals = 7;
   for (let k = 0; k < petals; k++) {
     const a = -Math.PI + (k / (petals - 1)) * Math.PI;
@@ -295,10 +395,26 @@ function groundPlants(xa, xb, y, s) {
     else art = pebble(r);
     const sway = pick < 0.81 ? spin(n(1.8 + r() * 2.6), 0, 0, n(3.2 + r() * 3), n(-r() * 5)) : "";
     out += `<g transform="translate(${n(x)},${n(y)}) scale(${n(sc * 100) / 100})"><g>${art}${sway}</g></g>`;
-    // uneven spacing: sometimes a clump, sometimes a gap
     x += r() < 0.35 ? 3 + r() * 4.5 : 8 + r() * 18;
   }
   return out;
+}
+
+function toggleNight() {
+  document.documentElement.classList.toggle("scene-night");
+  if (prefersReducedMotion) render();
+}
+
+function bindSunToggle() {
+  const el = svg.querySelector(".sun-toggle");
+  if (!el) return;
+  el.addEventListener("click", toggleNight);
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleNight();
+    }
+  });
 }
 
 function buildScene() {
@@ -314,6 +430,7 @@ function buildScene() {
   const sunR = 34 * s;
   const sunX = Math.min(w - (sunR + 24 * s), peakX + bh * (isNarrow() ? 0.5 : 0.6));
   const sunY = peakY + mh * (isNarrow() ? -0.06 : 0.12);
+  sunHit = { x: sunX, y: sunY, r: sunR + 24 * s };
 
   let reflection = "";
   for (let i = 1; i <= 5; i++) {
@@ -335,14 +452,14 @@ function buildScene() {
     { f: 0.535, hgt: 82, kind: "pine" },
     { f: 0.58, hgt: 54, kind: "leafy" },
     { f: 0.62, hgt: 66, kind: "pine" },
-    { f: 0.66, hgt: 44, kind: "pine" }
+    { f: 0.656, hgt: 44, kind: "pine" }
   ];
   const treeMarkup = trees.map((tr, i) => {
     const sc = (tr.hgt / 100) * s;
     return tr.kind === "pine" ? pine(w * tr.f, bankTop + 1, sc, i) : leafy(w * tr.f, bankTop + 1, sc, i);
   }).join("");
 
-  const plants = groundPlants(x0 + ease * 0.8, x1 - ease * 0.8, bankTop + 0.5, s);
+  const plants = groundPlants(x0 + ease * 0.8, x1 - ease * 0.95, bankTop + 0.5, s);
 
   const cloudShape = bumpy([[-44, 0], [-36, -14], [-16, -24], [8, -22], [28, -14], [44, 0]], false);
   const cloud = (x, y, scale, dur, begin) => `<g transform="translate(${n(x)},${n(y)})">
@@ -365,7 +482,8 @@ function buildScene() {
       </g>
     </g>`;
 
-  const dogX = w * 0.695;
+  const dogX = w * 0.686;
+  const quindeX = Math.min(x1 - ease * 0.55, dogX + (isNarrow() ? 32 : 44) * s);
   const boatX = w * 0.82, boatY = H + 40;
 
   let waves = "";
@@ -374,6 +492,9 @@ function buildScene() {
   }
 
   const raysPath = intiRays(sunX, sunY, sunR + 8 * s, sunR + 21 * s);
+  // Crescent moon path centered at (sunX, sunY) with radius sunR * 0.92
+  const mr = sunR * 0.92;
+  const moonPath = `M${n(sunX + mr * 0.36)},${n(sunY - mr * 0.92)} A${n(mr)},${n(mr)} 0 1 0 ${n(sunX + mr * 0.72)},${n(sunY + mr * 0.68)} A${n(mr * 0.76)},${n(mr * 0.76)} 0 1 1 ${n(sunX + mr * 0.36)},${n(sunY - mr * 0.92)} Z`;
 
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.innerHTML = `
@@ -384,15 +505,31 @@ function buildScene() {
       <pattern id="hatch-light" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-35)">
         <line x1="0" y1="0" x2="0" y2="7" style="stroke: var(--plum)" stroke-opacity="0.2" stroke-width="1"/>
       </pattern>
+      <radialGradient id="lantern-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FCE49C" stop-opacity="0.65"/>
+        <stop offset="45%" stop-color="#F5D37A" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#F5D37A" stop-opacity="0"/>
+      </radialGradient>
     </defs>
+
+    ${nightStars(w, H, peakX, peakY, s)}
 
     ${isNarrow() ? "" : cloud(w * 0.66, h * 0.2, 1.1 * s, 46, -10) + cloud(w * 0.88, h * 0.12, 0.8 * s, 60, -35)}
 
-    <g class="sun">
-      <path d="${raysPath}" class="sun-ray"/>
-      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 24 * s)}" class="sun-ring" stroke-dasharray="2 7"/>
-      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 6 * s)}" class="sun-ring"/>
-      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR)}" class="sun-disc"/>
+    <!-- Hidden Easter egg: click the sun (or crescent moon) to toggle Andean night sky -->
+    <g class="sun sun-toggle" role="button" tabindex="0" aria-label="Toggle Andean night sky">
+      <title>Toggle Andean night sky</title>
+      <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 24 * s)}" fill="transparent"/>
+      <g class="sun-day">
+        <path d="${raysPath}" class="sun-ray"/>
+        <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 24 * s)}" class="sun-ring" stroke-dasharray="2 7"/>
+        <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 6 * s)}" class="sun-ring"/>
+        <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR)}" class="sun-disc"/>
+      </g>
+      <g class="moon-night">
+        <circle cx="${n(sunX)}" cy="${n(sunY)}" r="${n(sunR + 18 * s)}" class="moon-ring" stroke-dasharray="2 8"/>
+        <path d="${moonPath}" class="moon-disc"/>
+      </g>
     </g>
 
     ${condorMarkup}
@@ -414,6 +551,10 @@ function buildScene() {
       ${dog()}
     </g>
 
+    <g transform="translate(${n(quindeX)},${n(bankTop + 0.5)}) scale(${n(s * 78) / 100})">
+      ${quindeWithFlower()}
+    </g>
+
     <g transform="translate(${n(boatX)},${n(boatY)})">
       <g>
       <g transform="scale(${n(s * 100) / 100})">
@@ -427,6 +568,7 @@ function buildScene() {
       </g>
     </g>`;
 
+  bindSunToggle();
   if (prefersReducedMotion) svg.pauseAnimations();
 }
 

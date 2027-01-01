@@ -55,26 +55,39 @@
 }
 
 .status-strip {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 10px;
   font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  padding-bottom: 32px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+  padding: 2px 0;
   max-width: 760px;
+  background: rgba(v.$bg, 0.78);
+  box-shadow: 0 0 18px 12px rgba(v.$bg, 0.78);
+  transition: background-color 0.75s ease, box-shadow 0.75s ease, color 0.75s ease;
+
+  i {
+    font-weight: 500;
+  }
 }
 
 .status-dot {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--plum);
   display: inline-block;
+  flex: none;
 }
 
 $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4,2.8 C28,1.2 66,3.2 97.8,1.4 C99.1,32 97.2,66 98.6,97.6 C70,99.4 32,96.8 1.5,98.8 C0.8,68 2.9,34 2.4,2.8 Z' fill='none' stroke='%231d1d1b' stroke-opacity='0.88' stroke-width='1.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M1.0,2.0 C32,3.5 68,0.9 99.0,2.3 M97.4,0.8 C98.9,35 96.7,68 98.9,99.0 M99.1,97.0 C66,98.6 34,99.3 0.9,97.7 M2.7,99.2 C1.1,66 3.3,32 1.5,1.1' fill='none' stroke='%231d1d1b' stroke-opacity='0.5' stroke-width='1.05' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+$bio-sketch-frame-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.4,2.8 C28,1.2 66,3.2 97.8,1.4 C99.1,32 97.2,66 98.6,97.6 C70,99.4 32,96.8 1.5,98.8 C0.8,68 2.9,34 2.4,2.8 Z' fill='none' stroke='%23DCE7F0' stroke-opacity='0.78' stroke-width='1.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M1.0,2.0 C32,3.5 68,0.9 99.0,2.3 M97.4,0.8 C98.9,35 96.7,68 98.9,99.0 M99.1,97.0 C66,98.6 34,99.3 0.9,97.7 M2.7,99.2 C1.1,66 3.3,32 1.5,1.1' fill='none' stroke='%23DCE7F0' stroke-opacity='0.4' stroke-width='1.05' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+$nav-sketch-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M3,5 C25,2 60,4 97,3 C98,14 96,27 96,36 C70,38 35,36 4,37 C2,26 4,14 3,5 Z' fill='none' stroke='%23DCE7F0' stroke-width='1.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6,3 C35,5 70,2 94,5 M98,7 C97,19 98,29 95,38 M92,38 C60,39 30,35 6,38 M2,34 C4,24 2,13 5,6' fill='none' stroke='%23DCE7F0' stroke-width='0.8' stroke-opacity='0.45' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 
 .bio {
   position: relative;
@@ -89,6 +102,7 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
   background: rgba(v.$bg, 0.82);
   box-shadow: 0 0 36px 28px rgba(v.$bg, 0.82);
   transform: rotate(0.7deg);
+  transition: background-color 0.75s ease, box-shadow 0.75s ease;
 
   &::before {
     content: "";
@@ -125,47 +139,90 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 #scene-svg {
   overflow: visible;
 
-  .sc-fill { fill: var(--bg); }
+  .sc-fill { fill: var(--bg); transition: fill 0.75s ease; }
 
   .sc-line {
     fill: none;
-    stroke: v.$ink-soft;
+    stroke: var(--ink-soft);
     stroke-width: 1;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+    transition: stroke 0.75s ease;
   }
 
   .sc-fill.sc-line { fill: var(--bg); }
   .sc-line.strong { stroke-width: 1.2; stroke-opacity: 0.8; }
-  .sc-line.soft { stroke: v.$plum; stroke-opacity: 0.45; }
-  .sc-line.faint { stroke: v.$plum; stroke-opacity: 0.28; }
-  .sc-line.faint-stroke { stroke: v.$plum; stroke-opacity: 0.45; }
-  .sc-line.plum { stroke: v.$plum; }
+  .sc-line.soft { stroke: var(--plum); stroke-opacity: 0.45; }
+  .sc-line.faint { stroke: var(--plum); stroke-opacity: 0.28; }
+  .sc-line.faint-stroke { stroke: var(--plum); stroke-opacity: 0.45; }
+  .sc-line.plum { stroke: var(--plum); }
   .sc-hatch { fill: url(#hatch); }
   .sc-hatch-light { fill: url(#hatch-light); }
 
   .snow {
     fill: #ffffff;
-    stroke: v.$ink-soft;
+    stroke: var(--ink-soft);
     stroke-opacity: 0.55;
     stroke-width: 1;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+    transition: fill 0.75s ease, stroke 0.75s ease;
   }
 
-  .sun-disc { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.35; stroke-width: 1; }
+  .sun-toggle {
+    pointer-events: auto;
+    cursor: pointer;
+    outline: none;
+
+    &:hover .sun-disc,
+    &:hover .moon-disc {
+      filter: brightness(1.06);
+    }
+
+    &:focus-visible .sun-ring {
+      stroke-opacity: 1;
+    }
+  }
+
+  .sun-day,
+  .moon-night,
+  .night-stars,
+  .boat-lantern {
+    transition: opacity 0.85s ease;
+  }
+
+  .moon-night,
+  .night-stars,
+  .boat-lantern {
+    opacity: 0;
+  }
+
+  .sun-disc { fill: var(--sun); stroke: var(--ink-soft); stroke-opacity: 0.35; stroke-width: 1; }
   .sun-ring { fill: none; stroke: #C9B27A; stroke-opacity: 0.6; stroke-width: 1; }
   .sun-ray { fill: none; stroke: #C9B27A; stroke-opacity: 0.62; stroke-width: 0.95; stroke-linecap: round; }
-  .ink { fill: v.$ink-soft; }
 
-  .condor-body { fill: v.$ink-soft; stroke: v.$ink-soft; stroke-width: 0.6; stroke-linejoin: round; }
+  .moon-disc { fill: #F5ECCB; stroke: #DCE7F0; stroke-opacity: 0.45; stroke-width: 0.9; }
+  .moon-ring { fill: none; stroke: #F5ECCB; stroke-opacity: 0.32; stroke-width: 0.9; }
+  .star-dot { fill: #F5ECCB; }
+  .star-line { fill: none; stroke: #DCE7F0; stroke-opacity: 0.34; stroke-width: 0.75; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+
+  .ink { fill: var(--ink-soft); transition: fill 0.75s ease; }
+
+  .condor-body { fill: var(--ink-soft); stroke: var(--ink-soft); stroke-width: 0.6; stroke-linejoin: round; transition: fill 0.75s ease, stroke 0.75s ease; }
   .condor-wing-bar { fill: none; stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1; stroke-linecap: round; }
   .condor-collar { fill: none; stroke: #ffffff; stroke-opacity: 0.92; stroke-width: 1.5; stroke-linecap: round; }
 
+  .quinde-body { fill: var(--bg); stroke: var(--ink-soft); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; transition: fill 0.75s ease, stroke 0.75s ease; }
+  .quinde-bill { fill: none; stroke: var(--ink-soft); stroke-width: 0.9; stroke-linecap: round; }
+  .quinde-gorget { fill: none; stroke: var(--sun-deep); stroke-width: 1.4; stroke-linecap: round; }
+  .quinde-wing { fill: var(--bg); stroke: var(--ink-soft); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+  .quinde-wing-back { fill: var(--bg); stroke: var(--plum); stroke-opacity: 0.65; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+  .quinde-eye { fill: var(--ink-soft); }
+
   .plant {
     fill: none;
-    stroke: v.$plum;
+    stroke: var(--plum);
     stroke-opacity: 0.7;
     stroke-width: 0.9;
     stroke-linecap: round;
@@ -174,20 +231,116 @@ $bio-sketch-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
   }
 
   .plant.plant-fill { fill: var(--bg); }
-  .frailejon { fill: var(--bg); stroke: v.$plum; stroke-opacity: 0.75; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .flower { fill: v.$sun; stroke: v.$ink-soft; stroke-opacity: 0.6; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
-  .flower.chuquiragua { fill: v.$sun-deep; stroke: v.$ink-soft; stroke-opacity: 0.55; }
+  .frailejon { fill: var(--bg); stroke: var(--plum); stroke-opacity: 0.75; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .flower { fill: var(--sun); stroke: var(--ink-soft); stroke-opacity: 0.6; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+  .flower.chuquiragua { fill: var(--sun-deep); stroke: var(--ink-soft); stroke-opacity: 0.55; }
   .flower.white { fill: #ffffff; }
 
-  .boat-jib { stroke: v.$ink-soft; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
-  .boat-flag { fill: #D6BE8A; stroke: #000000; stroke-width: 0.2; }
-  .boat-fine { fill: none; stroke: v.$plum; stroke-width: 0.25; stroke-linecap: round; }
-  .boat-lash { fill: none; stroke: v.$ink-soft; stroke-opacity: 0.48; stroke-width: 0.75; stroke-linecap: round; }
+  .boat-jib { stroke: var(--ink-soft); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+  .boat-flag { fill: #D6BE8A; stroke: var(--ink-soft); stroke-width: 0.25; }
+  .boat-fine { fill: none; stroke: var(--plum); stroke-width: 0.25; stroke-linecap: round; }
+  .boat-lash { fill: none; stroke: var(--ink-soft); stroke-opacity: 0.48; stroke-width: 0.75; stroke-linecap: round; }
+  .lantern-halo { fill: url(#lantern-glow); }
+  .lantern-core { fill: #FCE49C; stroke: #D9A74A; stroke-width: 0.5; }
+  .lantern-reflect { fill: none; stroke: #FCE49C; stroke-opacity: 0.55; stroke-width: 1; stroke-linecap: round; }
 
-  .dog-solid { fill: v.$ink-soft; }
-  .dog-tail { fill: none; stroke: v.$ink-soft; stroke-width: 3; stroke-linecap: round; }
+  .dog-solid { fill: v.$ink-soft; transition: fill 0.75s ease, stroke 0.75s ease; }
+  .dog-tail { fill: none; stroke: v.$ink-soft; stroke-width: 3; stroke-linecap: round; transition: stroke 0.75s ease; }
   .dog-line { fill: none; stroke: v.$ink-soft; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .dog-line.light { stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1.1; }
   .dog-ear { fill: v.$ink-soft; stroke: var(--bg); stroke-opacity: 0.85; stroke-width: 1.1; stroke-linejoin: round; }
   .dog-eye { fill: #DFC793; }
+}
+
+// Hidden Andean night mode (toggled by clicking the sun / crescent moon)
+html.scene-night {
+  --bg: #152536;
+  --ink: #EDE8D2;
+  --ink-soft: #DCE7F0;
+  --muted: #9DB5C6;
+  --mutedsec: #9DB5C6;
+  --rule: #DCE7F0;
+  --sun: #F5E8C0;
+  --sun-deep: #D9B76C;
+  --plum: #78A4BC;
+
+  body {
+    transition: background-color 0.75s ease, color 0.75s ease;
+  }
+
+  .hero-name {
+    background: rgba(245, 232, 192, 0.2);
+    color: #F7EFD6;
+  }
+
+  .status-strip {
+    background: rgba(21, 37, 54, 0.78);
+    box-shadow: 0 0 18px 12px rgba(21, 37, 54, 0.78);
+  }
+
+  .bio {
+    background: rgba(21, 37, 54, 0.84);
+    box-shadow: 0 0 36px 28px rgba(21, 37, 54, 0.84);
+
+    &::before {
+      background-image: $bio-sketch-frame-night;
+    }
+
+    @include v.media-query(v.$on-palm) {
+      box-shadow: 0 0 20px 12px rgba(21, 37, 54, 0.84);
+    }
+  }
+
+  .site-header .brand-logo {
+    stroke: #DCE7F0;
+  }
+
+  .site-nav a {
+    background-image: $nav-sketch-night;
+    color: var(--ink);
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba(245, 232, 192, 0.16);
+      color: #FFFFFF;
+    }
+  }
+
+  #scene-svg {
+    .sun-day { opacity: 0; }
+    .moon-night,
+    .night-stars,
+    .boat-lantern { opacity: 1; }
+
+    .snow {
+      fill: #DFEAF3;
+      stroke-opacity: 0.7;
+    }
+
+    .dog-solid {
+      fill: #0B1520;
+      stroke: #DCE7F0;
+      stroke-opacity: 0.45;
+      stroke-width: 0.8;
+    }
+
+    .dog-tail {
+      stroke: #DCE7F0;
+    }
+
+    .dog-line.light {
+      stroke: #DCE7F0;
+      stroke-opacity: 0.65;
+    }
+
+    .dog-ear {
+      fill: #0B1520;
+      stroke: #DCE7F0;
+      stroke-opacity: 0.65;
+    }
+
+    .dog-eye {
+      fill: #F5E8C0;
+    }
+  }
 }

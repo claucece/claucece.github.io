@@ -461,12 +461,41 @@ a.none {
 
 .not-found {
   text-align: left;
+  max-width: 560px;
+
+  .not-found-art {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: 0 0 18px -6px;
+  }
+
+  .mist-drift {
+    animation: mist-drift 14s ease-in-out infinite;
+  }
 
   .not-found-code {
     font-family: var(--serif-title);
-    font-size: clamp(4rem, 12vw, 8rem);
+    font-size: clamp(3.5rem, 11vw, 6.5rem);
     line-height: 1;
-    margin-bottom: 0.2em;
+    margin-bottom: 0.18em;
+  }
+
+  .not-found-lead {
+    color: var(--muted);
+    margin-bottom: 1.2em;
+  }
+}
+
+@keyframes mist-drift {
+  0%, 100% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found .mist-drift {
+    animation: none;
   }
 }
 

@@ -243,6 +243,16 @@ $nav-wrap-min: 1200px;
 .pub-authors {
   font-size: 16px;
   color: var(--mutedsec);
+
+  a {
+    color: inherit;
+    text-decoration-color: rgba(v.$plum, 0.35);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #FFFFFF;
+    }
+  }
 }
 
 .pub-detail {
